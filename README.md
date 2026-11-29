@@ -149,7 +149,7 @@ streamlit run app/app.py
 | Phase 1 | Project Understanding & Planning | ✅ Completed |
 | Phase 2 | Environment & Technology Setup | ✅ Completed |
 | Phase 3 | Dataset Collection | ✅ Completed |
-| Phase 4 | Exploratory Data Analysis | 🔲 Pending |
+| Phase 4 | Exploratory Data Analysis | ✅ Completed |
 | Phase 5 | Data Preprocessing | 🔲 Pending |
 | Phase 6 | Model Development | 🔲 Pending |
 | Phase 7 | Model Training | 🔲 Pending |

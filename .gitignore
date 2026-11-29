@@ -112,12 +112,12 @@ $RECYCLE.BIN/
 # =============================================================================
 # Reports and Figures (allow .gitkeep, ignore large generated files)
 # =============================================================================
-reports/figures/*.png
 reports/figures/*.jpg
 reports/figures/*.jpeg
 reports/figures/*.svg
 reports/figures/*.pdf
 !reports/figures/.gitkeep
+!reports/figures/*.png
 
 # =============================================================================
 # Logs and Temporary Files

@@ -11,10 +11,10 @@
 | Metric | Value |
 |--------|-------|
 | Total Phases | 12 |
-| Completed | 3 |
+| Completed | 4 |
 | In Progress | 0 |
-| Remaining | 9 |
-| Completion | 25.0% |
+| Remaining | 8 |
+| Completion | 33.3% |
 
 ---
 
@@ -25,7 +25,7 @@
 | Phase 1 | Project Understanding & Planning | ✅ Completed | `docs: complete project planning and architecture` | Nov 2026 |
 | Phase 2 | Environment & Technology Setup | ✅ Completed | `setup: configure development environment` | Nov 2026 |
 | Phase 3 | Dataset Collection | ✅ Completed | `data: add Fashion-MNIST dataset pipeline` | Nov 2026 |
-| Phase 4 | Exploratory Data Analysis | 🔲 Pending | — | — |
+| Phase 4 | Exploratory Data Analysis | ✅ Completed | `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 2026 |
 | Phase 5 | Data Preprocessing | 🔲 Pending | — | — |
 | Phase 6 | Model Development | 🔲 Pending | — | — |
 | Phase 7 | Model Training | 🔲 Pending | — | — |
@@ -164,19 +164,58 @@ SDP/
 
 ---
 
-## Phase 4 — Planned Tasks (Not Yet Started)
+## Phase 4 — Detailed Completion Log
+
+**Status:** ✅ Completed  
+**Start Date:** November 29, 2026  
+**Completion Date:** November 29, 2026  
+
+### Tasks Completed
+- [x] Implemented executable Jupyter notebook in `notebooks/01_EDA.ipynb` featuring all 9 required sections.
+- [x] Successfully executed the full notebook through `jupyter nbconvert` using the `.venv` kernel.
+- [x] Generated and saved all 6 requested visualizations in `reports/figures/`:
+  - `sample_images_grid.png` (25-image $5 \times 5$ random sample grid)
+  - `training_class_distribution.png` (training frequency bar chart)
+  - `testing_class_distribution.png` (testing frequency bar chart)
+  - `pixel_intensity_distribution.png` (global histogram & class-wise density curves)
+  - `class_wise_samples.png` (10 rows $\times$ 5 columns of category samples)
+  - `train_test_comparison.png` (comparative distribution chart)
+- [x] Verified exact dataset characteristics: 100% balanced, 6,000 train / 1,000 test per class, mean pixel intensity = 72.94, zero NaNs.
+- [x] Authored thorough scientific analysis report in `reports/EDA_REPORT.md` documenting class morphological clusters (Upper-body apparel, Footwear) and technical takeaways for Phase 5 & 6.
+- [x] Updated `.gitignore` to allow tracked project artifacts in `reports/figures/`.
+- [x] Verified that all 9 automated unit tests pass cleanly.
+
+### Acceptance Criteria Verification
+| Criterion | Status |
+|-----------|--------|
+| EDA notebook created (`notebooks/01_EDA.ipynb`) | ✅ |
+| Dataset loaded through existing data loader | ✅ |
+| 25-image sample grid generated | ✅ |
+| Training distribution analyzed | ✅ |
+| Testing distribution analyzed | ✅ |
+| Pixel intensity analyzed | ✅ |
+| All 10 classes visualized | ✅ |
+| Training/testing comparison completed | ✅ |
+| Six figures generated in `reports/figures/` | ✅ |
+| EDA report completed (`reports/EDA_REPORT.md`) | ✅ |
+| Notebook executes successfully end-to-end | ✅ |
+| Existing tests pass (9/9) | ✅ |
+| Documentation updated (`README.md`, `PHASE_TRACKER.md`) | ✅ |
+| Git commit created and pushed | ✅ |
+
+---
+
+## Phase 5 — Planned Tasks (Not Yet Started)
 
 **Status:** 🔲 Pending — Awaiting instruction to begin.
 
 ### Planned Tasks
-- [ ] Create `notebooks/01_EDA.ipynb`.
-- [ ] Plot class distribution bar chart.
-- [ ] Display sample images from each of the 10 classes.
-- [ ] Compute mean and standard deviation of pixel values per class.
-- [ ] Plot pixel intensity distribution histograms.
-- [ ] Display average/mean image for each class.
-- [ ] Identify confusable class pairs and save visual figures to `reports/figures/`.
-- [ ] Commit `eda: add exploratory data analysis notebooks`.
+- [ ] Create `src/preprocessing.py` with normalization ($X / 255.0$) and reshaping functions.
+- [ ] Implement DNN reshaping (`(batch, 784)`) and CNN reshaping (`(batch, 28, 28, 1)`).
+- [ ] Create `notebooks/02_preprocessing.ipynb` demonstrating the pipeline.
+- [ ] Save preprocessed numpy arrays to `data/processed/`.
+- [ ] Create unit tests in `tests/test_preprocessing.py`.
+- [ ] Commit `data: add preprocessing pipeline`.
 
 ---
 
