@@ -147,7 +147,7 @@ streamlit run app/app.py
 | Phase | Title | Status |
 |-------|-------|--------|
 | Phase 1 | Project Understanding & Planning | ✅ Completed |
-| Phase 2 | Environment & Technology Setup | 🔲 Pending |
+| Phase 2 | Environment & Technology Setup | ✅ Completed |
 | Phase 3 | Dataset Collection | 🔲 Pending |
 | Phase 4 | Exploratory Data Analysis | 🔲 Pending |
 | Phase 5 | Data Preprocessing | 🔲 Pending |

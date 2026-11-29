@@ -1,0 +1,57 @@
+# ==============================================================================
+# requirements.txt — AI Fashion Image Classifier (SDP Project)
+# ==============================================================================
+# Python Version: 3.10.11
+# Platform:       Windows 10 AMD64 (CPU-only TensorFlow)
+# Last Updated:   Phase 2 — November 2026
+#
+# COMPATIBILITY NOTES:
+# - TensorFlow 2.21.0: Latest stable. On Windows >= 2.11, GPU is NOT supported
+#   natively; CPU-only training is used. This is perfectly fine for Fashion-MNIST.
+# - NumPy 2.2.6: TF 2.21 supports NumPy 2.x. No downgrade needed.
+# - Keras 3.x is bundled with TF 2.21 as the default high-level API.
+# - All versions are pinned for full reproducibility.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Core — Deep Learning Framework
+# ------------------------------------------------------------------------------
+tensorflow==2.21.0          # Neural network framework (CPU build for Windows)
+keras==3.12.2               # High-level model API (bundled with TF 2.21)
+
+# ------------------------------------------------------------------------------
+# Core — Numerical Computing
+# ------------------------------------------------------------------------------
+numpy==2.2.6                # Array operations; images are numpy arrays
+
+# ------------------------------------------------------------------------------
+# Core — Data Manipulation
+# ------------------------------------------------------------------------------
+pandas==2.3.3               # EDA tables, statistics, data summaries
+
+# ------------------------------------------------------------------------------
+# Visualisation
+# ------------------------------------------------------------------------------
+matplotlib==3.10.9          # Plotting: training history, sample images, charts
+seaborn==0.13.2             # Statistical plots: heatmaps for confusion matrices
+
+# ------------------------------------------------------------------------------
+# Machine Learning Utilities
+# ------------------------------------------------------------------------------
+scikit-learn==1.7.2         # Confusion matrix, classification report, metrics
+
+# ------------------------------------------------------------------------------
+# Web Application
+# ------------------------------------------------------------------------------
+streamlit==1.65.0           # Python-native web UI for the final app (Phase 10)
+
+# ------------------------------------------------------------------------------
+# Image Processing
+# ------------------------------------------------------------------------------
+pillow==12.2.0              # PIL: image loading and manipulation for Streamlit app
+
+# ------------------------------------------------------------------------------
+# Development Environment
+# ------------------------------------------------------------------------------
+jupyterlab==4.6.6           # Interactive notebooks for EDA, model development
+ipykernel==6.29.5           # Jupyter kernel for the virtual environment
