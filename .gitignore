@@ -1,0 +1,135 @@
+# .gitignore — AI Fashion Image Classifier
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# =============================================================================
+# Jupyter Notebooks
+# =============================================================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# =============================================================================
+# Data Files
+# =============================================================================
+# Raw dataset binary files (large — download via code, not committed)
+data/raw/*.gz
+data/raw/*.idx
+data/raw/*.ubyte
+
+# Processed numpy arrays (can be regenerated from code)
+data/processed/*.npy
+data/processed/*.npz
+
+# =============================================================================
+# Model Files
+# =============================================================================
+# Trained model weights (large binary files — excluded from Git)
+models/*.h5
+models/*.keras
+models/*.pb
+models/*.ckpt
+models/*.tflite
+
+# Allow placeholder files to be committed
+!models/.gitkeep
+
+# =============================================================================
+# Credentials and Secrets (NEVER commit these)
+# =============================================================================
+.env
+*.env
+secrets.py
+credentials.py
+config_secret.py
+*.pem
+*.key
+*.secret
+
+# =============================================================================
+# IDE and Editor Files
+# =============================================================================
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# =============================================================================
+# Operating System Files
+# =============================================================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# =============================================================================
+# Reports and Figures (allow .gitkeep, ignore large generated files)
+# =============================================================================
+reports/figures/*.png
+reports/figures/*.jpg
+reports/figures/*.jpeg
+reports/figures/*.svg
+reports/figures/*.pdf
+!reports/figures/.gitkeep
+
+# =============================================================================
+# Logs and Temporary Files
+# =============================================================================
+*.log
+*.tmp
+*.temp
+logs/
+tensorboard_logs/
+
+# =============================================================================
+# TensorBoard
+# =============================================================================
+runs/
+tb_logs/
+
+# =============================================================================
+# Streamlit
+# =============================================================================
+.streamlit/secrets.toml
