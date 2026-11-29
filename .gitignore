@@ -45,6 +45,11 @@ data/raw/*.ubyte
 data/processed/*.npy
 data/processed/*.npz
 
+# Keep directory tracking files
+!data/README.md
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
 # =============================================================================
 # Model Files
 # =============================================================================
