@@ -4,9 +4,9 @@
 
 ![Fashion MNIST](https://img.shields.io/badge/Dataset-Fashion--MNIST-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange?style=for-the-badge&logo=tensorflow)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-1%20Completed-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-4%20Completed%20(33.3%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -56,14 +56,16 @@ This project uses **Deep Neural Networks (DNN)** and **Convolutional Neural Netw
 ```
 SDP/
 │
-├── README.md                    ← This file
-├── AGENTS.md                    ← AI agent instructions & rules
-├── requirements.txt             ← Python dependencies (Phase 2)
+├── README.md                    ← Main project documentation & quick start
+├── AGENTS.md                    ← AI agent instructions & permanent rules
+├── requirements.txt             ← Pinned Python dependencies
+├── setup_check.py               ← Automated environment & model sanity check
 ├── .gitignore                   ← Git ignore rules
 │
 ├── data/
-│   ├── raw/                     ← Original Fashion-MNIST files (Phase 3)
-│   └── processed/               ← Cleaned & normalized data (Phase 5)
+│   ├── README.md                ← Data storage policies & instructions
+│   ├── raw/                     ← Local raw data placeholder (ignored by Git)
+│   └── processed/               ← Processed data placeholder (Phase 5)
 │
 ├── notebooks/
 │   ├── 01_EDA.ipynb             ← Exploratory Data Analysis (Phase 4)
@@ -73,56 +75,73 @@ SDP/
 │   └── 05_evaluation.ipynb      ← Model Evaluation (Phase 8)
 │
 ├── src/
-│   ├── data_loader.py           ← Dataset loading utilities (Phase 3)
+│   ├── data_loader.py           ← Dataset loading & integrity verification (Phase 3)
 │   ├── preprocessing.py         ← Data preprocessing pipeline (Phase 5)
 │   ├── model_dnn.py             ← DNN architecture (Phase 6)
 │   ├── model_cnn.py             ← CNN architecture (Phase 6)
 │   ├── train.py                 ← Training pipeline (Phase 7)
 │   └── evaluate.py              ← Evaluation pipeline (Phase 8)
 │
-├── models/
-│   ├── dnn_model.h5             ← Saved DNN model (Phase 7)
-│   └── cnn_model.h5             ← Saved CNN model (Phase 7)
+├── scripts/
+│   ├── inspect_dataset.py       ← Standalone dataset inspection tool
+│   ├── generate_eda_figures.py  ← EDA visualization generation pipeline
+│   └── create_eda_notebook.py   ← Programmatic EDA notebook builder
+│
+├── models/                      ← Saved trained model weights (.h5) (Phase 7)
 │
 ├── app/
+│   ├── streamlit_smoketest.py   ← Environment verification smoke test (Phase 2)
 │   ├── app.py                   ← Streamlit web application (Phase 10)
 │   └── utils.py                 ← App helper functions (Phase 10)
 │
 ├── tests/
-│   ├── test_data_loader.py      ← Data loader tests (Phase 11)
+│   ├── test_data_loader.py      ← Dataset loader & integrity unit tests (Phase 3)
 │   ├── test_preprocessing.py    ← Preprocessing tests (Phase 11)
 │   └── test_model.py            ← Model inference tests (Phase 11)
 │
 ├── reports/
-│   └── figures/                 ← Charts, plots, confusion matrices
+│   ├── EDA_REPORT.md            ← Comprehensive EDA statistical report (Phase 4)
+│   └── figures/                 ← Saved charts, plots, and sample grids
 │
 └── docs/
+    ├── DATASET_INFORMATION.md   ← Detailed Fashion-MNIST provenance & taxonomy
+    ├── ENVIRONMENT_SETUP.md     ← Complete student setup & troubleshooting guide
     ├── PROJECT_OVERVIEW.md      ← Full project explanation
-    ├── REQUIREMENTS.md          ← All requirements
-    ├── SYSTEM_ARCHITECTURE.md   ← Architecture & data flow
-    ├── PROJECT_ROADMAP.md       ← 12-phase roadmap
-    └── PHASE_TRACKER.md         ← Phase completion status
+    ├── REQUIREMENTS.md          ← Functional & non-functional requirements
+    ├── SYSTEM_ARCHITECTURE.md   ← Architecture & data flow diagrams
+    ├── PROJECT_ROADMAP.md       ← 12-phase detailed roadmap
+    └── PHASE_TRACKER.md         ← Live phase progress & commit logs
 ```
 
 ---
 
-## 🚀 Quick Start (After Setup – Phase 2+)
+## 🚀 Quick Start & Environment Verification
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/silentHarsh/SDP.git
 cd SDP
 
-# 2. Create virtual environment
-python -m venv venv
-venv\Scripts\activate      # Windows
-source venv/bin/activate   # Linux/macOS
+# 2. Create and activate virtual environment (.venv)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1   # Windows PowerShell
+# or: .\.venv\Scripts\activate.bat (Windows CMD)
+# or: source .venv/bin/activate (Linux/macOS)
 
-# 3. Install dependencies (Phase 2)
+# 3. Install pinned dependencies (Phase 2)
 pip install -r requirements.txt
 
-# 4. Run Streamlit app (Phase 10)
-streamlit run app/app.py
+# 4. Verify complete environment & neural network forward pass (Phase 2)
+python setup_check.py
+
+# 5. Run dataset inspection & verification (Phase 3)
+python scripts/inspect_dataset.py
+
+# 6. Execute unit test suite (Phase 3)
+python -m unittest discover tests -v
+
+# 7. Launch JupyterLab to explore 01_EDA.ipynb (Phase 4)
+jupyter lab notebooks/01_EDA.ipynb
 ```
 
 ---

@@ -20,12 +20,12 @@
 
 ## Phase Status Summary
 
-| Phase | Title | Status | Commit | Date Completed |
-|-------|-------|--------|--------|----------------|
-| Phase 1 | Project Understanding & Planning | ✅ Completed | `docs: complete project planning and architecture` | Nov 2026 |
-| Phase 2 | Environment & Technology Setup | ✅ Completed | `setup: configure development environment` | Nov 2026 |
-| Phase 3 | Dataset Collection | ✅ Completed | `data: add Fashion-MNIST dataset pipeline` | Nov 2026 |
-| Phase 4 | Exploratory Data Analysis | ✅ Completed | `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 2026 |
+| Phase | Title | Status | Commit Hash & Message | Date Completed |
+|-------|-------|--------|-----------------------|----------------|
+| Phase 1 | Project Understanding & Planning | ✅ Completed | [`b2db9f9`](https://github.com/silentHarsh/SDP/commit/b2db9f98c5aab1765431d588c654cd1f8064506f) `docs: complete project planning and architecture` | Nov 29, 2026 |
+| Phase 2 | Environment & Technology Setup | ✅ Completed | [`3f73e10`](https://github.com/silentHarsh/SDP/commit/3f73e1004f329c4085229b1fbf1692169609be8d) `setup: configure development environment` | Nov 29, 2026 |
+| Phase 3 | Dataset Collection | ✅ Completed | [`99ebaec`](https://github.com/silentHarsh/SDP/commit/99ebaec3a1525be62776d822b20c184843167bf7) `data: add Fashion-MNIST dataset pipeline` | Nov 29, 2026 |
+| Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa6005d038a2acebe1fed57b6cde759313c6b) `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 29, 2026 |
 | Phase 5 | Data Preprocessing | 🔲 Pending | — | — |
 | Phase 6 | Model Development | 🔲 Pending | — | — |
 | Phase 7 | Model Training | 🔲 Pending | — | — |

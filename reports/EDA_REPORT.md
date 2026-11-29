@@ -79,13 +79,13 @@ Raw pixel values are represented as unsigned 8-bit integers ranging from 0 to 25
 | :--- | :---: | :---: |
 | **Minimum Pixel Intensity** | `0` | `1` |
 | **Maximum Pixel Intensity** | `255` | `255` |
-| **Mean Intensity ($\mu$)** | `72.94` | `133.27` |
-| **Standard Deviation ($\sigma$)** | `90.02` | `58.64` |
-| **Sparsity (Zero Background)** | `45.26%` | — |
+| **Mean Intensity ($\mu$)** | `72.94` | `146.48` |
+| **Standard Deviation ($\sigma$)** | `90.02` | `74.18` |
+| **Sparsity (Zero Background)** | `50.21%` | — |
 
 ### Observations on Intensity:
-1. **Bimodal Histogram:** The pixel intensity histogram ([`reports/figures/pixel_intensity_distribution.png`](figures/pixel_intensity_distribution.png)) displays an enormous spike at `0` representing the dark background, followed by a wide bell-shaped distribution across the $[50, 240]$ range corresponding to foreground fabric, textures, and shading.
-2. **Foreground Coverage:** Approximately 54.74% of pixels correspond to apparel items. This high concentration of informative pixels in the central region of the $28 \times 28$ grid ensures high feature density for convolutional kernels.
+1. **Bimodal Histogram:** The pixel intensity histogram ([`reports/figures/pixel_intensity_distribution.png`](figures/pixel_intensity_distribution.png)) displays an enormous spike at `0` representing the dark background (50.21% of all pixel values), followed by a broad distribution across the $[1, 255]$ range corresponding to foreground fabric, textures, and shading (mean foreground intensity of 146.48 with standard deviation 74.18).
+2. **Foreground Coverage:** Approximately 49.79% of pixels correspond to non-zero apparel items. This balanced concentration of informative pixels in the central region of the $28 \times 28$ grid ensures high feature density for convolutional kernels.
 
 ---
 
