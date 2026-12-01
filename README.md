@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-5%20Completed%20(41.7%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-6%20Completed%20(50.0%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -87,7 +87,8 @@ SDP/
 │   ├── inspect_dataset.py             ← Standalone dataset inspection tool
 │   ├── generate_eda_figures.py        ← EDA visualization generation pipeline
 │   ├── create_eda_notebook.py         ← Programmatic EDA notebook builder
-│   └── create_preprocessing_notebook.py ← Preprocessing notebook builder
+│   ├── create_preprocessing_notebook.py ← Preprocessing notebook builder
+│   └── create_model_notebooks.py      ← DNN & CNN model notebooks builder
 │
 ├── models/                      ← Saved trained model weights (.h5) (Phase 7)
 │
@@ -100,7 +101,7 @@ SDP/
 ├── tests/
 │   ├── test_data_loader.py      ← Dataset loader & integrity unit tests (Phase 3)
 │   ├── test_preprocessing.py    ← Preprocessing pipeline unit tests (Phase 5)
-│   └── test_model.py            ← Model inference tests (Phase 11)
+│   └── test_model.py            ← DNN & CNN architecture & forward-pass tests (Phase 6)
 │
 ├── reports/
 │   ├── EDA_REPORT.md            ← Comprehensive EDA statistical report (Phase 4)
@@ -110,6 +111,7 @@ SDP/
     ├── DATASET_INFORMATION.md   ← Detailed Fashion-MNIST provenance & taxonomy
     ├── DEPLOYMENT_PLAN.md       ← Cloud hosting & Streamlit deployment plan
     ├── ENVIRONMENT_SETUP.md     ← Complete student setup & troubleshooting guide
+    ├── MODEL_ARCHITECTURES.md   ← DNN & CNN design guide (Phase 6)
     ├── PREPROCESSING_GUIDE.md   ← Beginner-friendly preprocessing guide
     ├── PROJECT_OVERVIEW.md      ← Full project explanation
     ├── REQUIREMENTS.md          ← Functional & non-functional requirements
@@ -150,6 +152,10 @@ jupyter lab notebooks/01_EDA.ipynb
 
 # 8. Run data preprocessing pipeline (Phase 5)
 python src/preprocessing.py
+
+# 9. Inspect DNN and CNN model architectures & run forward passes (Phase 6)
+python src/model_dnn.py
+python src/model_cnn.py
 ```
 
 ---
@@ -178,7 +184,7 @@ python src/preprocessing.py
 | Phase 3 | Dataset Collection | ✅ Completed |
 | Phase 4 | Exploratory Data Analysis | ✅ Completed |
 | Phase 5 | Data Preprocessing | ✅ Completed |
-| Phase 6 | Model Development | 🔲 Pending |
+| Phase 6 | Model Development | ✅ Completed |
 | Phase 7 | Model Training | 🔲 Pending |
 | Phase 8 | Model Evaluation | 🔲 Pending |
 | Phase 9 | Model Optimization | 🔲 Pending |
@@ -198,6 +204,7 @@ python src/preprocessing.py
 - [Environment Setup](docs/ENVIRONMENT_SETUP.md)
 - [Dataset Information](docs/DATASET_INFORMATION.md)
 - [Preprocessing Guide](docs/PREPROCESSING_GUIDE.md)
+- [Model Architectures Guide](docs/MODEL_ARCHITECTURES.md)
 - [Deployment Plan](docs/DEPLOYMENT_PLAN.md)
 - [Agent Instructions](AGENTS.md)
 

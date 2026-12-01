@@ -2,7 +2,7 @@
 
 > **This document tracks the completion status of every phase.**  
 > **Last Updated:** December 2026  
-> **Updated by:** AI Agent after Phase 5 completion.
+> **Updated by:** AI Agent after Phase 6 completion.
 
 ---
 
@@ -11,10 +11,10 @@
 | Metric | Value |
 |--------|-------|
 | Total Phases | 12 |
-| Completed | 5 |
+| Completed | 6 |
 | In Progress | 0 |
-| Remaining | 7 |
-| Completion | 41.7% |
+| Remaining | 6 |
+| Completion | 50.0% |
 
 ---
 
@@ -26,8 +26,8 @@
 | Phase 2 | Environment & Technology Setup | ✅ Completed | [`3f73e10`](https://github.com/silentHarsh/SDP/commit/3f73e1004f329c4085229b1fbf1692169609be8d) `setup: configure development environment` | Nov 29, 2026 |
 | Phase 3 | Dataset Collection | ✅ Completed | [`99ebaec`](https://github.com/silentHarsh/SDP/commit/99ebaec3a1525be62776d822b20c184843167bf7) `data: add Fashion-MNIST dataset pipeline` | Nov 29, 2026 |
 | Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa6005d038a2acebe1fed57b6cde759313c6b) `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 29, 2026 |
-| Phase 5 | Data Preprocessing | ✅ Completed | `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
-| Phase 6 | Model Development | 🔲 Pending | — | — |
+| Phase 5 | Data Preprocessing | ✅ Completed | [`0ac36d7`](https://github.com/silentHarsh/SDP/commit/0ac36d75f8dd81a6d7ef87a2163299094fb8e1c0) `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
+| Phase 6 | Model Development | ✅ Completed | `feat: implement DNN and CNN model architectures` | Dec 01, 2026 |
 | Phase 7 | Model Training | 🔲 Pending | — | — |
 | Phase 8 | Model Evaluation | 🔲 Pending | — | — |
 | Phase 9 | Model Optimisation | 🔲 Pending | — | — |
@@ -236,15 +236,43 @@ SDP/
 
 ---
 
-## Phase 6 — Planned Tasks (Not Yet Started)
+## Phase 6 — Detailed Completion Log
+
+**Status:** ✅ Completed  
+**Start Date:** December 01, 2026  
+**Completion Date:** December 01, 2026  
+
+### Tasks Completed
+- [x] Implemented DNN architecture (`src/model_dnn.py`): `Input(784) -> Dense(512, ReLU) -> Dropout(0.2) -> Dense(256, ReLU) -> Dropout(0.2) -> Dense(128, ReLU) -> Dense(10, Softmax)` (`567,434` trainable parameters).
+- [x] Implemented CNN architecture (`src/model_cnn.py`): `Input(28, 28, 1) -> Conv2D(32, 3x3, ReLU) -> MaxPooling2D(2x2) -> Conv2D(64, 3x3, ReLU) -> MaxPooling2D(2x2) -> Flatten -> Dense(128, ReLU) -> Dropout(0.3) -> Dense(10, Softmax)` (`225,034` trainable parameters).
+- [x] Compiled both models with `Adam(learning_rate=0.001)` and `sparse_categorical_crossentropy` loss.
+- [x] Verified forward passes for both models (`output shape: (1, 10)` and softmax sum `1.000000`).
+- [x] Created and executed `notebooks/03_model_dnn.ipynb` and `notebooks/04_model_cnn.ipynb` end-to-end with zero errors.
+- [x] Created `tests/test_model.py` (8 unit tests) and verified the complete test suite (`27/27` tests passed).
+- [x] Authored `docs/MODEL_ARCHITECTURES.md` and updated `README.md` and `docs/PHASE_TRACKER.md`.
+
+### Acceptance Criteria Verification
+| Criterion | Status |
+|-----------|--------|
+| `src/model_dnn.py` implemented & verified | ✅ |
+| `src/model_cnn.py` implemented & verified | ✅ |
+| Both models compile without errors | ✅ |
+| Forward pass produces `(1, 10)` probability vector summing to `1.0` | ✅ |
+| `notebooks/03_model_dnn.ipynb` & `notebooks/04_model_cnn.ipynb` executed cleanly | ✅ |
+| Full unit test suite passed (`27/27` tests) | ✅ |
+| Documentation updated (`MODEL_ARCHITECTURES.md`, `README.md`, `PHASE_TRACKER.md`) | ✅ |
+
+---
+
+## Phase 7 — Planned Tasks (Not Yet Started)
 
 **Status:** 🔲 Pending — Awaiting user approval to begin.
 
 ### Planned Tasks
-- [ ] Create `src/model_dnn.py` and `src/model_cnn.py`.
-- [ ] Create `notebooks/03_model_dnn.ipynb` and `notebooks/04_model_cnn.ipynb`.
-- [ ] Verify model compilation and forward pass output shapes `(batch_size, 10)`.
-- [ ] Commit `feat: implement DNN and CNN model architectures`.
+- [ ] Create `src/train.py` supporting DNN and CNN training with `EarlyStopping`, `ModelCheckpoint`, and `ReduceLROnPlateau`.
+- [ ] Train DNN and CNN models on preprocessed training/validation data (`54,000` / `6,000`).
+- [ ] Save trained models (`models/dnn_model.h5`, `models/cnn_model.h5`) and training history plots (`reports/figures/`).
+- [ ] Commit `feat: add model training pipeline and saved models`.
 
 ---
 
