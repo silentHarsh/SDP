@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-6%20Completed%20(50.0%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-7%20Completed%20(58.3%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -73,14 +73,15 @@ SDP/
 │   ├── 02_preprocessing.ipynb   ← Data Preprocessing (Phase 5)
 │   ├── 03_model_dnn.ipynb       ← DNN Model Development (Phase 6)
 │   ├── 04_model_cnn.ipynb       ← CNN Model Development (Phase 6)
-│   └── 05_evaluation.ipynb      ← Model Evaluation (Phase 8)
+│   ├── 05_model_training.ipynb  ← Model Training & Curves (Phase 7)
+│   └── 06_evaluation.ipynb      ← Model Evaluation (Phase 8)
 │
 ├── src/
 │   ├── data_loader.py           ← Dataset loading & integrity verification (Phase 3)
 │   ├── preprocessing.py         ← Data preprocessing pipeline (Phase 5)
 │   ├── model_dnn.py             ← DNN architecture (Phase 6)
 │   ├── model_cnn.py             ← CNN architecture (Phase 6)
-│   ├── train.py                 ← Training pipeline (Phase 7)
+│   ├── training.py              ← Training pipeline & callbacks (Phase 7)
 │   └── evaluate.py              ← Evaluation pipeline (Phase 8)
 │
 ├── scripts/
@@ -88,9 +89,12 @@ SDP/
 │   ├── generate_eda_figures.py        ← EDA visualization generation pipeline
 │   ├── create_eda_notebook.py         ← Programmatic EDA notebook builder
 │   ├── create_preprocessing_notebook.py ← Preprocessing notebook builder
-│   └── create_model_notebooks.py      ← DNN & CNN model notebooks builder
+│   ├── create_model_notebooks.py      ← DNN & CNN model notebooks builder
+│   ├── create_training_notebook.py    ← Model training notebook builder
+│   └── train_models.py                ← Full DNN & CNN training CLI (Phase 7)
 │
-├── models/                      ← Saved trained model weights (.h5) (Phase 7)
+├── models/
+│   └── checkpoints/             ← Local best model checkpoints (ignored by Git)
 │
 ├── app/
 │   ├── README.md                ← Planned Streamlit web interface architecture
@@ -101,17 +105,20 @@ SDP/
 ├── tests/
 │   ├── test_data_loader.py      ← Dataset loader & integrity unit tests (Phase 3)
 │   ├── test_preprocessing.py    ← Preprocessing pipeline unit tests (Phase 5)
-│   └── test_model.py            ← DNN & CNN architecture & forward-pass tests (Phase 6)
+│   ├── test_model.py            ← DNN & CNN architecture & forward-pass tests (Phase 6)
+│   └── test_training.py         ← Training pipeline & callback unit tests (Phase 7)
 │
 ├── reports/
 │   ├── EDA_REPORT.md            ← Comprehensive EDA statistical report (Phase 4)
-│   └── figures/                 ← Saved charts, plots, and sample grids
+│   ├── figures/                 ← Saved EDA charts, plots, and sample grids
+│   └── training/                ← Training histories, comparison reports & plots (Phase 7)
 │
 └── docs/
     ├── DATASET_INFORMATION.md   ← Detailed Fashion-MNIST provenance & taxonomy
     ├── DEPLOYMENT_PLAN.md       ← Cloud hosting & Streamlit deployment plan
     ├── ENVIRONMENT_SETUP.md     ← Complete student setup & troubleshooting guide
     ├── MODEL_ARCHITECTURES.md   ← DNN & CNN design guide (Phase 6)
+    ├── MODEL_TRAINING_GUIDE.md  ← Beginner-friendly training & callbacks guide (Phase 7)
     ├── PREPROCESSING_GUIDE.md   ← Beginner-friendly preprocessing guide
     ├── PROJECT_OVERVIEW.md      ← Full project explanation
     ├── REQUIREMENTS.md          ← Functional & non-functional requirements
@@ -156,6 +163,9 @@ python src/preprocessing.py
 # 9. Inspect DNN and CNN model architectures & run forward passes (Phase 6)
 python src/model_dnn.py
 python src/model_cnn.py
+
+# 10. Train DNN and CNN models (Phase 7 — test set remains untouched)
+python scripts/train_models.py --epochs 20 --batch-size 128 --seed 42
 ```
 
 ---
@@ -185,7 +195,7 @@ python src/model_cnn.py
 | Phase 4 | Exploratory Data Analysis | ✅ Completed |
 | Phase 5 | Data Preprocessing | ✅ Completed |
 | Phase 6 | Model Development | ✅ Completed |
-| Phase 7 | Model Training | 🔲 Pending |
+| Phase 7 | Model Training | ✅ Completed |
 | Phase 8 | Model Evaluation | 🔲 Pending |
 | Phase 9 | Model Optimization | 🔲 Pending |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending |
@@ -205,6 +215,7 @@ python src/model_cnn.py
 - [Dataset Information](docs/DATASET_INFORMATION.md)
 - [Preprocessing Guide](docs/PREPROCESSING_GUIDE.md)
 - [Model Architectures Guide](docs/MODEL_ARCHITECTURES.md)
+- [Model Training Guide](docs/MODEL_TRAINING_GUIDE.md)
 - [Deployment Plan](docs/DEPLOYMENT_PLAN.md)
 - [Agent Instructions](AGENTS.md)
 

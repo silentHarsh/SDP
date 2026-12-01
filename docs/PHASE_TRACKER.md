@@ -1,8 +1,8 @@
 # Phase Tracker — AI Fashion Image Classifier
 
 > **This document tracks the completion status of every phase.**  
-> **Last Updated:** December 2026  
-> **Updated by:** AI Agent after Phase 6 completion.
+> **Last Updated:** December 2026
+> **Updated by:** AI Agent after Phase 7 completion.
 
 ---
 
@@ -11,10 +11,10 @@
 | Metric | Value |
 |--------|-------|
 | Total Phases | 12 |
-| Completed | 6 |
+| Completed | 7 |
 | In Progress | 0 |
-| Remaining | 6 |
-| Completion | 50.0% |
+| Remaining | 5 |
+| Completion | 58.3% |
 
 ---
 
@@ -28,7 +28,7 @@
 | Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa6005d038a2acebe1fed57b6cde759313c6b) `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 29, 2026 |
 | Phase 5 | Data Preprocessing | ✅ Completed | [`0ac36d7`](https://github.com/silentHarsh/SDP/commit/0ac36d75f8dd81a6d7ef87a2163299094fb8e1c0) `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829) `feat: implement DNN and CNN model architectures` | December 1, 2026 |
-| Phase 7 | Model Training | 🔲 Pending | — | — |
+| Phase 7 | Model Training | ✅ Completed | `feat: implement DNN and CNN model training` | December 1, 2026 |
 | Phase 8 | Model Evaluation | 🔲 Pending | — | — |
 | Phase 9 | Model Optimisation | 🔲 Pending | — | — |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending | — | — |
@@ -267,15 +267,44 @@ SDP/
 
 ---
 
-## Phase 7 — Planned Tasks (Not Yet Started)
+## Phase 7 — Detailed Completion Log
+
+- **Status:** ✅ Completed
+- **Start Date:** December 1, 2026
+- **Completion Date:** December 1, 2026
+- **Commit Message:** `feat: implement DNN and CNN model training`
+
+### Tasks Completed
+- [x] Implemented `src/training.py` with reproducible seed management, configuration validation, callbacks (`EarlyStopping`, `ModelCheckpoint`, `ReduceLROnPlateau`, optional `TensorBoard`), training wrappers (`train_dnn`, `train_cnn`), CSV history export, and PNG curve plotting.
+- [x] Created `scripts/train_models.py` and executed full training (`--epochs 20 --batch-size 128 --seed 42`) on the 54,000 train / 6,000 validation splits while keeping the 10,000 test images strictly untouched.
+- [x] Trained DNN (`20/20` epochs, `89.65%` best validation accuracy, `0.3033` best validation loss, `143.97s`) and CNN (`19/20` epochs with EarlyStopping restoring epoch `14`, `92.10%` best validation accuracy, `0.2284` best validation loss, `438.04s`).
+- [x] Generated 4 training plots (`reports/training/figures/*.png`), 2 CSV histories, and 3 markdown reports (`dnn_training_report.md`, `cnn_training_report.md`, `training_comparison.md`).
+- [x] Created and executed `notebooks/05_model_training.ipynb` end-to-end (`28` cells, `0` errors).
+- [x] Created `tests/test_training.py` (5 unit tests) and verified full test suite (`32/32` tests passed).
+- [x] Authored `docs/MODEL_TRAINING_GUIDE.md` and updated `README.md`, `.gitignore`, and `docs/PHASE_TRACKER.md`.
+
+### Acceptance Criteria Verification
+| Criterion | Status |
+|-----------|--------|
+| `src/training.py` & `scripts/train_models.py` implemented | ✅ |
+| DNN & CNN trained on train/val splits (test set untouched) | ✅ |
+| Checkpoints & final models saved locally & ignored by Git | ✅ |
+| 4 training plots & CSV histories generated | ✅ |
+| `reports/training/training_comparison.md` & `docs/MODEL_TRAINING_GUIDE.md` created | ✅ |
+| `notebooks/05_model_training.ipynb` executed end-to-end (`0` errors) | ✅ |
+| Full unit test suite passed (`32/32` tests) | ✅ |
+
+---
+
+## Phase 8 — Planned Tasks (Not Yet Started)
 
 **Status:** 🔲 Pending — Awaiting user approval to begin.
 
 ### Planned Tasks
-- [ ] Create `src/train.py` supporting DNN and CNN training with `EarlyStopping`, `ModelCheckpoint`, and `ReduceLROnPlateau`.
-- [ ] Train DNN and CNN models on preprocessed training/validation data (`54,000` / `6,000`).
-- [ ] Save trained models (`models/dnn_model.h5`, `models/cnn_model.h5`) and training history plots (`reports/figures/`).
-- [ ] Commit `feat: add model training pipeline and saved models`.
+- [ ] Create `src/evaluate.py` and `notebooks/06_evaluation.ipynb`.
+- [ ] Evaluate `models/dnn_model.keras` and `models/cnn_model.keras` on the untouched 10,000 test images.
+- [ ] Generate confusion matrices, classification reports, and per-class accuracy plots.
+- [ ] Commit `feat: add model evaluation and performance metrics`.
 
 ---
 
@@ -290,11 +319,11 @@ SDP/
 
 ## Model Performance Log (Updated Each Training Phase)
 
-| Phase | Model | Train Accuracy | Test Accuracy | Notes |
-|-------|-------|---------------|--------------|-------|
-| Phase 7 | DNN | — | — | Not yet trained |
-| Phase 7 | CNN | — | — | Not yet trained |
-| Phase 9 | CNN Optimised | — | — | Not yet trained |
+| Phase | Model | Train Accuracy | Val Accuracy | Test Accuracy | Notes |
+|-------|-------|---------------|--------------|---------------|-------|
+| Phase 7 | DNN | 92.38% | 89.65% | — (Phase 8) | 20/20 epochs, min val_loss 0.3033 |
+| Phase 7 | CNN | 95.85% | 92.10% | — (Phase 8) | EarlyStopping 19/20 (best epoch 14, min val_loss 0.2284) |
+| Phase 9 | CNN Optimised | — | — | — | Not yet trained |
 
 ---
 

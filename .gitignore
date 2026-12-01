@@ -60,9 +60,13 @@ models/*.keras
 models/*.pb
 models/*.ckpt
 models/*.tflite
+models/checkpoints/*.h5
+models/checkpoints/*.keras
+models/checkpoints/*.weights.h5
 
 # Allow placeholder files to be committed
 !models/.gitkeep
+!models/checkpoints/.gitkeep
 
 # =============================================================================
 # Credentials and Secrets (NEVER commit these)
