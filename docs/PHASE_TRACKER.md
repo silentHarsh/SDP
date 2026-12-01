@@ -29,7 +29,7 @@
 | Phase 5 | Data Preprocessing | ✅ Completed | [`0ac36d7`](https://github.com/silentHarsh/SDP/commit/0ac36d75f8dd81a6d7ef87a2163299094fb8e1c0) `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829) `feat: implement DNN and CNN model architectures` | December 1, 2026 |
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c529fcc39eb0060d92280511219038a8e9) `feat: implement DNN and CNN model training` | December 1, 2026 |
-| Phase 8 | Model Evaluation | ✅ Completed | `feat: add model evaluation and performance metrics` | December 1, 2026 |
+| Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae96323393b219b1548ecb0503720f1e065c) `feat: add model evaluation and performance metrics` | December 1, 2026 |
 | Phase 9 | Model Optimisation | 🔲 Pending | — | — |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending | — | — |
 | Phase 11 | Integration & Testing | 🔲 Pending | — | — |
@@ -301,6 +301,8 @@ SDP/
 - **Status:** ✅ Completed
 - **Start Date:** December 1, 2026
 - **Completion Date:** December 1, 2026
+- **Commit Hash:** [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae96323393b219b1548ecb0503720f1e065c)
+- **Full Commit:** `1577ae96323393b219b1548ecb0503720f1e065c`
 - **Commit Message:** `feat: add model evaluation and performance metrics`
 
 ### Tasks Completed
@@ -329,10 +331,16 @@ SDP/
 
 - **Status:** 🔲 Pending — Awaiting user approval to begin.
 
-### Planned Tasks
-- [ ] Improve CNN generalization using Batch Normalization, Dropout tuning, and Data Augmentation.
-- [ ] Compare optimized CNN against baseline CNN on validation and test splits.
+### Planned Tasks & Evaluation Protocol
+- [ ] Train optimized CNN candidates using only the **54,000 training images**.
+- [ ] Perform all hyperparameter tuning, architecture adjustments (Batch Normalization, Dropout tuning, Data Augmentation), and model selection strictly on the **6,000 validation images**.
+- [ ] Compare optimized CNN candidates against the baseline CNN using **validation metrics only** (`val_loss`, `val_accuracy`), treating the Phase 8 test results (`91.82%` CNN, `88.38%` DNN) as a **fixed historical baseline**.
+- [ ] Never use test-set results to tune hyperparameters, select between model versions, or repeatedly evaluate candidate models.
+- [ ] Only after the final optimized model is completely frozen, perform at most a single final check—explicitly documenting that the test set was previously evaluated in Phase 8 and did not influence optimization decisions—while keeping all original Phase 8 evaluation results unchanged.
 - [ ] Commit `feat: add model optimization and hyperparameter tuning`.
+
+> **Methodology Note (Why Validation-Only Selection Matters):**
+> Using test-set accuracy to choose hyperparameters or pick between candidate models causes **data leakage**—information from the final exam leaks into design decisions, making test accuracy overly optimistic and unreliable on unseen real-world images. Keeping selection strictly on the validation split preserves honest, reproducible evaluation.
 
 ---
 
