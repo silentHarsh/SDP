@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-4%20Completed%20(33.3%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-5%20Completed%20(41.7%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -65,7 +65,8 @@ SDP/
 ├── data/
 │   ├── README.md                ← Data storage policies & instructions
 │   ├── raw/                     ← Local raw data placeholder (ignored by Git)
-│   └── processed/               ← Processed data placeholder (Phase 5)
+│   └── processed/
+│       └── README.md            ← Processed arrays docs & regeneration guide
 │
 ├── notebooks/
 │   ├── 01_EDA.ipynb             ← Exploratory Data Analysis (Phase 4)
@@ -83,20 +84,22 @@ SDP/
 │   └── evaluate.py              ← Evaluation pipeline (Phase 8)
 │
 ├── scripts/
-│   ├── inspect_dataset.py       ← Standalone dataset inspection tool
-│   ├── generate_eda_figures.py  ← EDA visualization generation pipeline
-│   └── create_eda_notebook.py   ← Programmatic EDA notebook builder
+│   ├── inspect_dataset.py             ← Standalone dataset inspection tool
+│   ├── generate_eda_figures.py        ← EDA visualization generation pipeline
+│   ├── create_eda_notebook.py         ← Programmatic EDA notebook builder
+│   └── create_preprocessing_notebook.py ← Preprocessing notebook builder
 │
 ├── models/                      ← Saved trained model weights (.h5) (Phase 7)
 │
 ├── app/
+│   ├── README.md                ← Planned Streamlit web interface architecture
 │   ├── streamlit_smoketest.py   ← Environment verification smoke test (Phase 2)
 │   ├── app.py                   ← Streamlit web application (Phase 10)
 │   └── utils.py                 ← App helper functions (Phase 10)
 │
 ├── tests/
 │   ├── test_data_loader.py      ← Dataset loader & integrity unit tests (Phase 3)
-│   ├── test_preprocessing.py    ← Preprocessing tests (Phase 11)
+│   ├── test_preprocessing.py    ← Preprocessing pipeline unit tests (Phase 5)
 │   └── test_model.py            ← Model inference tests (Phase 11)
 │
 ├── reports/
@@ -105,7 +108,9 @@ SDP/
 │
 └── docs/
     ├── DATASET_INFORMATION.md   ← Detailed Fashion-MNIST provenance & taxonomy
+    ├── DEPLOYMENT_PLAN.md       ← Cloud hosting & Streamlit deployment plan
     ├── ENVIRONMENT_SETUP.md     ← Complete student setup & troubleshooting guide
+    ├── PREPROCESSING_GUIDE.md   ← Beginner-friendly preprocessing guide
     ├── PROJECT_OVERVIEW.md      ← Full project explanation
     ├── REQUIREMENTS.md          ← Functional & non-functional requirements
     ├── SYSTEM_ARCHITECTURE.md   ← Architecture & data flow diagrams
@@ -137,11 +142,14 @@ python setup_check.py
 # 5. Run dataset inspection & verification (Phase 3)
 python scripts/inspect_dataset.py
 
-# 6. Execute unit test suite (Phase 3)
+# 6. Execute full unit test suite (Phases 3 & 5)
 python -m unittest discover tests -v
 
 # 7. Launch JupyterLab to explore 01_EDA.ipynb (Phase 4)
 jupyter lab notebooks/01_EDA.ipynb
+
+# 8. Run data preprocessing pipeline (Phase 5)
+python src/preprocessing.py
 ```
 
 ---
@@ -169,7 +177,7 @@ jupyter lab notebooks/01_EDA.ipynb
 | Phase 2 | Environment & Technology Setup | ✅ Completed |
 | Phase 3 | Dataset Collection | ✅ Completed |
 | Phase 4 | Exploratory Data Analysis | ✅ Completed |
-| Phase 5 | Data Preprocessing | 🔲 Pending |
+| Phase 5 | Data Preprocessing | ✅ Completed |
 | Phase 6 | Model Development | 🔲 Pending |
 | Phase 7 | Model Training | 🔲 Pending |
 | Phase 8 | Model Evaluation | 🔲 Pending |
@@ -187,6 +195,10 @@ jupyter lab notebooks/01_EDA.ipynb
 - [System Architecture](docs/SYSTEM_ARCHITECTURE.md)
 - [Project Roadmap](docs/PROJECT_ROADMAP.md)
 - [Phase Tracker](docs/PHASE_TRACKER.md)
+- [Environment Setup](docs/ENVIRONMENT_SETUP.md)
+- [Dataset Information](docs/DATASET_INFORMATION.md)
+- [Preprocessing Guide](docs/PREPROCESSING_GUIDE.md)
+- [Deployment Plan](docs/DEPLOYMENT_PLAN.md)
 - [Agent Instructions](AGENTS.md)
 
 ---

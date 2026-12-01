@@ -47,6 +47,7 @@ data/processed/*.npz
 
 # Keep directory tracking files
 !data/README.md
+!data/processed/README.md
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 

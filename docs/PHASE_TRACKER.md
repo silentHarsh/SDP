@@ -1,8 +1,8 @@
 # Phase Tracker — AI Fashion Image Classifier
 
 > **This document tracks the completion status of every phase.**  
-> **Last Updated:** November 2026  
-> **Updated by:** AI Agent (Antigravity) after Phase 4 completion.
+> **Last Updated:** December 2026  
+> **Updated by:** AI Agent after Phase 5 completion.
 
 ---
 
@@ -11,10 +11,10 @@
 | Metric | Value |
 |--------|-------|
 | Total Phases | 12 |
-| Completed | 4 |
+| Completed | 5 |
 | In Progress | 0 |
-| Remaining | 8 |
-| Completion | 33.3% |
+| Remaining | 7 |
+| Completion | 41.7% |
 
 ---
 
@@ -26,7 +26,7 @@
 | Phase 2 | Environment & Technology Setup | ✅ Completed | [`3f73e10`](https://github.com/silentHarsh/SDP/commit/3f73e1004f329c4085229b1fbf1692169609be8d) `setup: configure development environment` | Nov 29, 2026 |
 | Phase 3 | Dataset Collection | ✅ Completed | [`99ebaec`](https://github.com/silentHarsh/SDP/commit/99ebaec3a1525be62776d822b20c184843167bf7) `data: add Fashion-MNIST dataset pipeline` | Nov 29, 2026 |
 | Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa6005d038a2acebe1fed57b6cde759313c6b) `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 29, 2026 |
-| Phase 5 | Data Preprocessing | 🔲 Pending | — | — |
+| Phase 5 | Data Preprocessing | ✅ Completed | `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
 | Phase 6 | Model Development | 🔲 Pending | — | — |
 | Phase 7 | Model Training | 🔲 Pending | — | — |
 | Phase 8 | Model Evaluation | 🔲 Pending | — | — |
@@ -205,17 +205,46 @@ SDP/
 
 ---
 
-## Phase 5 — Planned Tasks (Not Yet Started)
+## Phase 5 — Detailed Completion Log
 
-**Status:** 🔲 Pending — Awaiting instruction to begin.
+**Status:** ✅ Completed  
+**Start Date:** November 29, 2026  
+**Completion Date:** December 01, 2026  
+
+### Tasks Completed
+- [x] Audited and reconciled Phases 1–4 (`60376fe`) before starting Phase 5.
+- [x] Implemented modular preprocessing pipeline in `src/preprocessing.py` with full validation, normalization (`float32` `[0.0, 1.0]`), stratified 90/10 train/val split (54,000 / 6,000, seed=42), strict test set isolation (10,000), DNN/CNN reshaping, sparse integer label formatting, and `.npz` persistence.
+- [x] Created and executed `notebooks/02_preprocessing.ipynb` end-to-end with zero errors.
+- [x] Generated `data/processed/fashion_mnist_processed.npz` (excluded from Git via `.gitignore`) and documented regeneration in `data/processed/README.md`.
+- [x] Created `tests/test_preprocessing.py` (10 unit tests) and verified the full test suite (`tests/test_data_loader.py` + `tests/test_preprocessing.py`: 19/19 tests passed).
+- [x] Authored `docs/PREPROCESSING_GUIDE.md` in beginner-friendly language.
+- [x] Prepared website deployment architecture (`docs/DEPLOYMENT_PLAN.md`, `app/README.md`) selecting Streamlit Community Cloud (actual public deployment remains pending until Phase 12).
+
+### Acceptance Criteria Verification
+| Criterion | Status |
+|-----------|--------|
+| Dataset validation checks implemented & passing | ✅ |
+| Pixel normalization `[0, 255] -> [0.0, 1.0]` (`float32`) verified | ✅ |
+| Stratified train/val split (54,000 / 6,000, seed 42) verified | ✅ |
+| Test set (10,000) strictly isolated | ✅ |
+| DNN inputs `(54000, 784)`, `(6000, 784)`, `(10000, 784)` verified | ✅ |
+| CNN inputs `(54000, 28, 28, 1)`, `(6000, 28, 28, 1)`, `(10000, 28, 28, 1)` verified | ✅ |
+| Preprocessing notebook (`notebooks/02_preprocessing.ipynb`) executed cleanly | ✅ |
+| Processed binaries ignored by Git; `data/processed/README.md` added | ✅ |
+| Full unit test suite passed (19/19 tests) | ✅ |
+| Deployment plan & app structure prepared (`docs/DEPLOYMENT_PLAN.md`, `app/README.md`) | ✅ |
+
+---
+
+## Phase 6 — Planned Tasks (Not Yet Started)
+
+**Status:** 🔲 Pending — Awaiting user approval to begin.
 
 ### Planned Tasks
-- [ ] Create `src/preprocessing.py` with normalization ($X / 255.0$) and reshaping functions.
-- [ ] Implement DNN reshaping (`(batch, 784)`) and CNN reshaping (`(batch, 28, 28, 1)`).
-- [ ] Create `notebooks/02_preprocessing.ipynb` demonstrating the pipeline.
-- [ ] Save preprocessed numpy arrays to `data/processed/`.
-- [ ] Create unit tests in `tests/test_preprocessing.py`.
-- [ ] Commit `data: add preprocessing pipeline`.
+- [ ] Create `src/model_dnn.py` and `src/model_cnn.py`.
+- [ ] Create `notebooks/03_model_dnn.ipynb` and `notebooks/04_model_cnn.ipynb`.
+- [ ] Verify model compilation and forward pass output shapes `(batch_size, 10)`.
+- [ ] Commit `feat: implement DNN and CNN model architectures`.
 
 ---
 
