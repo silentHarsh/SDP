@@ -27,7 +27,7 @@
 | Phase 3 | Dataset Collection | ✅ Completed | [`99ebaec`](https://github.com/silentHarsh/SDP/commit/99ebaec3a1525be62776d822b20c184843167bf7) `data: add Fashion-MNIST dataset pipeline` | Nov 29, 2026 |
 | Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa6005d038a2acebe1fed57b6cde759313c6b) `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 29, 2026 |
 | Phase 5 | Data Preprocessing | ✅ Completed | [`0ac36d7`](https://github.com/silentHarsh/SDP/commit/0ac36d75f8dd81a6d7ef87a2163299094fb8e1c0) `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
-| Phase 6 | Model Development | ✅ Completed | `feat: implement DNN and CNN model architectures` | Dec 01, 2026 |
+| Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829) `feat: implement DNN and CNN model architectures` | December 1, 2026 |
 | Phase 7 | Model Training | 🔲 Pending | — | — |
 | Phase 8 | Model Evaluation | 🔲 Pending | — | — |
 | Phase 9 | Model Optimisation | 🔲 Pending | — | — |
@@ -238,9 +238,12 @@ SDP/
 
 ## Phase 6 — Detailed Completion Log
 
-**Status:** ✅ Completed  
-**Start Date:** December 01, 2026  
-**Completion Date:** December 01, 2026  
+- **Status:** ✅ Completed
+- **Start Date:** December 1, 2026
+- **Completion Date:** December 1, 2026
+- **Commit Hash:** [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829)
+- **Full Commit:** `cc0e09eeebd4a91ec009170d2a099d60b3e5e829`
+- **Commit Message:** `feat: implement DNN and CNN model architectures`
 
 ### Tasks Completed
 - [x] Implemented DNN architecture (`src/model_dnn.py`): `Input(784) -> Dense(512, ReLU) -> Dropout(0.2) -> Dense(256, ReLU) -> Dropout(0.2) -> Dense(128, ReLU) -> Dense(10, Softmax)` (`567,434` trainable parameters).

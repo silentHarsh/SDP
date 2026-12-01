@@ -144,7 +144,7 @@ python setup_check.py
 # 5. Run dataset inspection & verification (Phase 3)
 python scripts/inspect_dataset.py
 
-# 6. Execute full unit test suite (Phases 3 & 5)
+# 6. Execute full unit test suite (Phases 3, 5 & 6)
 python -m unittest discover tests -v
 
 # 7. Launch JupyterLab to explore 01_EDA.ipynb (Phase 4)
