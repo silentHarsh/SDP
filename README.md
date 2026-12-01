@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-7%20Completed%20(58.3%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-8%20Completed%20(66.7%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -74,7 +74,7 @@ SDP/
 │   ├── 03_model_dnn.ipynb       ← DNN Model Development (Phase 6)
 │   ├── 04_model_cnn.ipynb       ← CNN Model Development (Phase 6)
 │   ├── 05_model_training.ipynb  ← Model Training & Curves (Phase 7)
-│   └── 06_evaluation.ipynb      ← Model Evaluation (Phase 8)
+│   └── 06_model_evaluation.ipynb ← Model Evaluation on Test Set (Phase 8)
 │
 ├── src/
 │   ├── data_loader.py           ← Dataset loading & integrity verification (Phase 3)
@@ -82,7 +82,7 @@ SDP/
 │   ├── model_dnn.py             ← DNN architecture (Phase 6)
 │   ├── model_cnn.py             ← CNN architecture (Phase 6)
 │   ├── training.py              ← Training pipeline & callbacks (Phase 7)
-│   └── evaluate.py              ← Evaluation pipeline (Phase 8)
+│   └── evaluation.py            ← Test-set evaluation & visualization utilities (Phase 8)
 │
 ├── scripts/
 │   ├── inspect_dataset.py             ← Standalone dataset inspection tool
@@ -91,7 +91,9 @@ SDP/
 │   ├── create_preprocessing_notebook.py ← Preprocessing notebook builder
 │   ├── create_model_notebooks.py      ← DNN & CNN model notebooks builder
 │   ├── create_training_notebook.py    ← Model training notebook builder
-│   └── train_models.py                ← Full DNN & CNN training CLI (Phase 7)
+│   ├── create_evaluation_notebook.py  ← Model evaluation notebook builder
+│   ├── train_models.py                ← Full DNN & CNN training CLI (Phase 7)
+│   └── evaluate_models.py             ← Full DNN & CNN test evaluation CLI (Phase 8)
 │
 ├── models/
 │   └── checkpoints/             ← Local best model checkpoints (ignored by Git)
@@ -106,12 +108,14 @@ SDP/
 │   ├── test_data_loader.py      ← Dataset loader & integrity unit tests (Phase 3)
 │   ├── test_preprocessing.py    ← Preprocessing pipeline unit tests (Phase 5)
 │   ├── test_model.py            ← DNN & CNN architecture & forward-pass tests (Phase 6)
-│   └── test_training.py         ← Training pipeline & callback unit tests (Phase 7)
+│   ├── test_training.py         ← Training pipeline & callback unit tests (Phase 7)
+│   └── test_evaluation.py       ← Evaluation metrics & reporting unit tests (Phase 8)
 │
 ├── reports/
 │   ├── EDA_REPORT.md            ← Comprehensive EDA statistical report (Phase 4)
 │   ├── figures/                 ← Saved EDA charts, plots, and sample grids
-│   └── training/                ← Training histories, comparison reports & plots (Phase 7)
+│   ├── training/                ← Training histories, comparison reports & plots (Phase 7)
+│   └── evaluation/              ← Test classification reports, confusion matrices & plots (Phase 8)
 │
 └── docs/
     ├── DATASET_INFORMATION.md   ← Detailed Fashion-MNIST provenance & taxonomy
@@ -166,6 +170,9 @@ python src/model_cnn.py
 
 # 10. Train DNN and CNN models (Phase 7 — test set remains untouched)
 python scripts/train_models.py --epochs 20 --batch-size 128 --seed 42
+
+# 11. Evaluate both models on the held-out 10,000 test images (Phase 8)
+python scripts/evaluate_models.py
 ```
 
 ---
@@ -196,7 +203,7 @@ python scripts/train_models.py --epochs 20 --batch-size 128 --seed 42
 | Phase 5 | Data Preprocessing | ✅ Completed |
 | Phase 6 | Model Development | ✅ Completed |
 | Phase 7 | Model Training | ✅ Completed |
-| Phase 8 | Model Evaluation | 🔲 Pending |
+| Phase 8 | Model Evaluation | ✅ Completed |
 | Phase 9 | Model Optimization | 🔲 Pending |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending |
 | Phase 11 | Integration & Testing | 🔲 Pending |

@@ -2,7 +2,7 @@
 
 > **This document tracks the completion status of every phase.**  
 > **Last Updated:** December 2026
-> **Updated by:** AI Agent after Phase 7 completion.
+> **Updated by:** AI Agent after Phase 8 completion.
 
 ---
 
@@ -11,10 +11,10 @@
 | Metric | Value |
 |--------|-------|
 | Total Phases | 12 |
-| Completed | 7 |
+| Completed | 8 |
 | In Progress | 0 |
-| Remaining | 5 |
-| Completion | 58.3% |
+| Remaining | 4 |
+| Completion | 66.7% |
 
 ---
 
@@ -28,8 +28,8 @@
 | Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa6005d038a2acebe1fed57b6cde759313c6b) `analysis: complete Fashion-MNIST exploratory data analysis` | Nov 29, 2026 |
 | Phase 5 | Data Preprocessing | ✅ Completed | [`0ac36d7`](https://github.com/silentHarsh/SDP/commit/0ac36d75f8dd81a6d7ef87a2163299094fb8e1c0) `data: implement Fashion-MNIST preprocessing pipeline` | Dec 01, 2026 |
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829) `feat: implement DNN and CNN model architectures` | December 1, 2026 |
-| Phase 7 | Model Training | ✅ Completed | `feat: implement DNN and CNN model training` | December 1, 2026 |
-| Phase 8 | Model Evaluation | 🔲 Pending | — | — |
+| Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c529fcc39eb0060d92280511219038a8e9) `feat: implement DNN and CNN model training` | December 1, 2026 |
+| Phase 8 | Model Evaluation | ✅ Completed | `feat: add model evaluation and performance metrics` | December 1, 2026 |
 | Phase 9 | Model Optimisation | 🔲 Pending | — | — |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending | — | — |
 | Phase 11 | Integration & Testing | 🔲 Pending | — | — |
@@ -296,15 +296,43 @@ SDP/
 
 ---
 
-## Phase 8 — Planned Tasks (Not Yet Started)
+## Phase 8 — Detailed Completion Log
 
-**Status:** 🔲 Pending — Awaiting user approval to begin.
+- **Status:** ✅ Completed
+- **Start Date:** December 1, 2026
+- **Completion Date:** December 1, 2026
+- **Commit Message:** `feat: add model evaluation and performance metrics`
+
+### Tasks Completed
+- [x] Implemented `src/evaluation.py` with checkpoint loading/validation, held-out test loading, warm-up-excluded inference timing, macro/weighted metrics, CSV/Markdown classification reports, confusion matrix heatmaps, 5 comparison charts, and misclassified sample analysis.
+- [x] Created `scripts/evaluate_models.py` and evaluated `models/checkpoints/dnn_best.keras` and `models/checkpoints/cnn_best.keras` on all `10,000` test images without retraining or tuning.
+- [x] Measured DNN test performance (`88.38%` accuracy, `0.3332` loss, `88.45%` macro F1, `0.643s`) and CNN test performance (`91.82%` accuracy, `0.2589` loss, `91.83%` macro F1, `1.769s`).
+- [x] Generated 11 evaluation plots in `reports/evaluation/figures/` (raw + normalized confusion matrices, 5 comparison charts, 2 misclassified grids), CSV/MD classification reports, and `reports/evaluation/EVALUATION_REPORT.md`.
+- [x] Created and executed `notebooks/06_model_evaluation.ipynb` end-to-end (`30` cells, `0` errors).
+- [x] Created `tests/test_evaluation.py` (5 unit tests) and verified full test suite (`37/37` tests passed).
+
+### Acceptance Criteria Verification
+| Criterion | Status |
+|-----------|--------|
+| `src/evaluation.py` & `scripts/evaluate_models.py` implemented | ✅ |
+| Best Phase 7 checkpoints loaded & validated | ✅ |
+| Held-out 10,000 test images evaluated without retraining | ✅ |
+| Classification reports (CSV + MD) & confusion matrices generated | ✅ |
+| 5 comparison charts & misclassified grids generated | ✅ |
+| `reports/evaluation/EVALUATION_REPORT.md` completed | ✅ |
+| `notebooks/06_model_evaluation.ipynb` executed end-to-end (`0` errors) | ✅ |
+| Full unit test suite passed (`37/37` tests) | ✅ |
+
+---
+
+## Phase 9 — Planned Tasks (Not Yet Started)
+
+- **Status:** 🔲 Pending — Awaiting user approval to begin.
 
 ### Planned Tasks
-- [ ] Create `src/evaluate.py` and `notebooks/06_evaluation.ipynb`.
-- [ ] Evaluate `models/dnn_model.keras` and `models/cnn_model.keras` on the untouched 10,000 test images.
-- [ ] Generate confusion matrices, classification reports, and per-class accuracy plots.
-- [ ] Commit `feat: add model evaluation and performance metrics`.
+- [ ] Improve CNN generalization using Batch Normalization, Dropout tuning, and Data Augmentation.
+- [ ] Compare optimized CNN against baseline CNN on validation and test splits.
+- [ ] Commit `feat: add model optimization and hyperparameter tuning`.
 
 ---
 
@@ -321,8 +349,8 @@ SDP/
 
 | Phase | Model | Train Accuracy | Val Accuracy | Test Accuracy | Notes |
 |-------|-------|---------------|--------------|---------------|-------|
-| Phase 7 | DNN | 92.38% | 89.65% | — (Phase 8) | 20/20 epochs, min val_loss 0.3033 |
-| Phase 7 | CNN | 95.85% | 92.10% | — (Phase 8) | EarlyStopping 19/20 (best epoch 14, min val_loss 0.2284) |
+| Phase 7–8 | DNN | 92.38% | 89.65% | 88.38% | Test loss 0.3332, Macro F1 88.45% |
+| Phase 7–8 | CNN | 95.85% | 92.10% | 91.82% | Test loss 0.2589, Macro F1 91.83% |
 | Phase 9 | CNN Optimised | — | — | — | Not yet trained |
 
 ---
