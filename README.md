@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-8%20Completed%20(66.7%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-10%20Completed%20(75.0%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -173,7 +173,20 @@ python scripts/train_models.py --epochs 20 --batch-size 128 --seed 42
 
 # 11. Evaluate both models on the held-out 10,000 test images (Phase 8)
 python scripts/evaluate_models.py
+
+# 12. Launch the Streamlit web application locally (Phase 10)
+streamlit run app/app.py
 ```
+
+### 🌐 Render Deployment Steps (Phase 10 / 12)
+1. Ensure `requirements.txt`, `app/app.py`, `app/utils.py`, and your chosen model artifact (e.g., `models/checkpoints/cnn_best.keras` or `models/cnn_model.keras`) are available to the service.
+2. Create a new **Web Service** on [Render](https://render.com) connected to `https://github.com/silentHarsh/SDP`.
+3. Configure the service settings:
+   - **Runtime:** Python 3 (`PYTHON_VERSION=3.10.11`)
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `streamlit run app/app.py --server.port $PORT --server.address 0.0.0.0`
+4. Set optional environment variables: `TF_CPP_MIN_LOG_LEVEL=2` and `TF_ENABLE_ONEDNN_OPTS=0`.
+5. Deploy and open the generated `https://<service>.onrender.com` URL.
 
 ---
 
@@ -194,7 +207,7 @@ python scripts/evaluate_models.py
 
 ## 📅 Project Roadmap
 
-**8 out of 12 phases completed — 66.7% overall progress.**
+**9 out of 12 phases completed — 75.0% overall progress.**
 
 | Phase | Title | Status | Commit |
 |-------|-------|--------|--------|
@@ -207,7 +220,7 @@ python scripts/evaluate_models.py
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c) |
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
 | Phase 9 | Model Optimization | 🔲 Pending | — |
-| Phase 10 | Frontend & Backend Development | 🔲 Pending | — |
+| Phase 10 | Frontend & Backend Development | ✅ Completed | — |
 | Phase 11 | Integration & Testing | 🔲 Pending | — |
 | Phase 12 | Deployment & Documentation | 🔲 Pending | — |
 
