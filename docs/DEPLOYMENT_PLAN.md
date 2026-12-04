@@ -1,10 +1,15 @@
 # Website Deployment Architecture & Cloud Hosting Plan
 
-> **Document Version:** 1.0  
-> **Phase:** Phase 5 — Deployment Preparation  
+> **Document Version:** 1.1  
+> **Phase:** Phase 5 — Deployment Preparation (Updated in Phase 10)  
 > **Authors:** SDP Engineering Team (Ayush, Harsh, Kunal, Krishna)  
-> **Target Release:** Phase 12  
-> **Last Updated:** November 2026  
+> **Live Production URL:** [https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com)  
+> **Target Final Release:** Phase 12  
+> **Last Updated:** December 4, 2026  
+
+---
+
+> **Phase 10 Production Update:** As of December 4, 2026, the Streamlit application is live on **Render** at [https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com) (commit `aa88dea`), configured via `render.yaml`, `.python-version` (`3.11.11`), and `requirements-render.txt`, serving the Phase 9 optimized CNN (`models/checkpoints/cnn_optimized_best.keras`, `4.89 MB`). Note that Render free-tier instances experience a ~30–50s cold-start delay after inactivity.
 
 ---
 
@@ -153,10 +158,11 @@ In Phase 10, the complete user interface will be developed with the following fe
 - [x] Smoke-test Streamlit app tested (`app/streamlit_smoketest.py`).
 - [x] Zero hardcoded absolute paths in application modules.
 - [x] Zero credentials or API keys required in codebase.
-- [ ] Trained CNN model artifact generated (`models/cnn_model.h5`) — *Scheduled for Phase 7*.
-- [ ] Full user-facing application implemented (`app/app.py`) — *Scheduled for Phase 10*.
+- [x] Trained CNN model artifacts generated in Phases 7 & 9 (`models/checkpoints/cnn_optimized_best.keras` tracked for production serving).
+- [x] Full user-facing application implemented (`app/app.py`, `app/utils.py`) — *Completed in Phase 10*.
+- [x] Render production deployment live at [https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com) (`render.yaml`, `.python-version`, `requirements-render.txt`) — *Completed in Phase 10*.
 - [ ] Integration and end-to-end testing verified — *Scheduled for Phase 11*.
-- [ ] Streamlit Community Cloud app linked and public URL verified — *Scheduled for Phase 12*.
+- [ ] Final deployment review and release documentation (`v1.0.0`) — *Scheduled for Phase 12*.
 
 ---
 
