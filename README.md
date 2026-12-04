@@ -7,8 +7,11 @@
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
 ![Phase](https://img.shields.io/badge/Phase-10%20Completed%20(83.3%25)-brightgreen?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://sdp-zqku.onrender.com)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
+
+🌐 **Live Web App:** **[https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com)** — Anyone can open and use the hosted Fashion AI application directly in a browser without cloning the repository or installing dependencies.
 
 </div>
 
@@ -26,6 +29,33 @@
 **Institution:** Dayananda Sagar University  
 **Programme:** B.E. – Artificial Intelligence & Machine Learning  
 **Academic Year:** 2025–2026  
+
+---
+
+## 🤝 Contributors
+
+| Contributor | GitHub | Key Contributions |
+|-------------|--------|-------------------|
+| **Ayush Anjan Choudhary** | [@ayush35099-cloud](https://github.com/ayush35099-cloud) | Model development & training (DNN/CNN), Phase 9/10 integration, Render deployment configuration & troubleshooting (`aa88dea`), and documentation |
+| **Harsh Kumawat** | — | Architecture, Phase 9 model optimization, & repository integration |
+| **Kunal Kumar Singh** | — | Data processing & Exploratory Data Analysis (EDA) |
+| **Krishna Arora** | — | Frontend & deployment planning |
+
+---
+
+## 🌐 Live Application (Render)
+
+The Fashion AI web application is live and publicly accessible at:
+
+- **Live URL:** [https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com)
+
+### How to Use the Live App
+1. Open [https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com) in any modern browser (no local setup required).
+2. Upload a clothing or accessory image (`PNG`, `JPG`, `JPEG`, or `WEBP`) or select a sample image from the built-in 10-class Fashion-MNIST gallery.
+3. Optionally toggle **Invert image brightness** in the sidebar if your uploaded photo has a dark garment on a bright white background.
+4. View the original vs. preprocessed `28×28` grayscale preview, **Top-1** predicted category & confidence, **Top-3** ranked predictions, the **10-class probability bar chart**, and the **Phase 8 Evaluation Dashboard**.
+
+> **Note (Render Free-Tier Cold Start):** Because the app is hosted on Render's free tier, the service may spin down after inactivity. The first request after idle time can take ~30–50 seconds while the container wakes up and loads TensorFlow and `cnn_optimized_best.keras`.
 
 ---
 
@@ -58,7 +88,10 @@ SDP/
 │
 ├── README.md                    ← Main project documentation & quick start
 ├── AGENTS.md                    ← AI agent instructions & permanent rules
-├── requirements.txt             ← Pinned Python dependencies
+├── requirements.txt             ← Pinned Python dependencies (local dev & training)
+├── requirements-render.txt      ← Minimal runtime dependencies for Render deployment
+├── render.yaml                  ← Render Blueprint deployment configuration
+├── .python-version              ← Pinned Python 3.11.11 runtime for Render
 ├── setup_check.py               ← Automated environment & model sanity check
 ├── .gitignore                   ← Git ignore rules
 │
@@ -74,15 +107,18 @@ SDP/
 │   ├── 03_model_dnn.ipynb       ← DNN Model Development (Phase 6)
 │   ├── 04_model_cnn.ipynb       ← CNN Model Development (Phase 6)
 │   ├── 05_model_training.ipynb  ← Model Training & Curves (Phase 7)
-│   └── 06_model_evaluation.ipynb ← Model Evaluation on Test Set (Phase 8)
+│   ├── 06_model_evaluation.ipynb ← Model Evaluation on Test Set (Phase 8)
+│   └── 07_model_optimization.ipynb ← CNN Hyperparameter Optimization (Phase 9)
 │
 ├── src/
 │   ├── data_loader.py           ← Dataset loading & integrity verification (Phase 3)
 │   ├── preprocessing.py         ← Data preprocessing pipeline (Phase 5)
 │   ├── model_dnn.py             ← DNN architecture (Phase 6)
 │   ├── model_cnn.py             ← CNN architecture (Phase 6)
+│   ├── model_cnn_optimized.py   ← Optimized CNN architecture (Phase 9)
 │   ├── training.py              ← Training pipeline & callbacks (Phase 7)
-│   └── evaluation.py            ← Test-set evaluation & visualization utilities (Phase 8)
+│   ├── evaluation.py            ← Test-set evaluation & visualization utilities (Phase 8)
+│   └── optimization.py          ← Validation-only optimization & selection (Phase 9)
 │
 ├── scripts/
 │   ├── inspect_dataset.py             ← Standalone dataset inspection tool
@@ -92,11 +128,14 @@ SDP/
 │   ├── create_model_notebooks.py      ← DNN & CNN model notebooks builder
 │   ├── create_training_notebook.py    ← Model training notebook builder
 │   ├── create_evaluation_notebook.py  ← Model evaluation notebook builder
+│   ├── create_optimization_notebook.py ← Optimization notebook builder (Phase 9)
 │   ├── train_models.py                ← Full DNN & CNN training CLI (Phase 7)
-│   └── evaluate_models.py             ← Full DNN & CNN test evaluation CLI (Phase 8)
+│   ├── evaluate_models.py             ← Full DNN & CNN test evaluation CLI (Phase 8)
+│   └── optimize_models.py             ← CNN optimization CLI (Phase 9)
 │
 ├── models/
-│   └── checkpoints/             ← Local best model checkpoints (ignored by Git)
+│   └── checkpoints/
+│       └── cnn_optimized_best.keras   ← Tracked Phase 9 optimized CNN for Render (4.89 MB)
 │
 ├── app/
 │   ├── README.md                ← Planned Streamlit web interface architecture
@@ -109,7 +148,9 @@ SDP/
 │   ├── test_preprocessing.py    ← Preprocessing pipeline unit tests (Phase 5)
 │   ├── test_model.py            ← DNN & CNN architecture & forward-pass tests (Phase 6)
 │   ├── test_training.py         ← Training pipeline & callback unit tests (Phase 7)
-│   └── test_evaluation.py       ← Evaluation metrics & reporting unit tests (Phase 8)
+│   ├── test_evaluation.py       ← Evaluation metrics & reporting unit tests (Phase 8)
+│   ├── test_optimization.py     ← Optimization & test-isolation unit tests (Phase 9)
+│   └── test_app_utils.py        ← Streamlit app utilities unit tests (Phase 10)
 │
 ├── reports/
 │   ├── EDA_REPORT.md            ← Comprehensive EDA statistical report (Phase 4)
@@ -178,15 +219,14 @@ python scripts/evaluate_models.py
 streamlit run app/app.py
 ```
 
-### 🌐 Render Deployment Steps (Phase 10 / 12)
-1. Ensure `requirements.txt`, `app/app.py`, `app/utils.py`, and your chosen model artifact (e.g., `models/checkpoints/cnn_best.keras` or `models/cnn_model.keras`) are available to the service.
-2. Create a new **Web Service** on [Render](https://render.com) connected to `https://github.com/silentHarsh/SDP`.
-3. Configure the service settings:
-   - **Runtime:** Python 3 (`PYTHON_VERSION=3.10.11`)
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `streamlit run app/app.py --server.port $PORT --server.address 0.0.0.0`
-4. Set optional environment variables: `TF_CPP_MIN_LOG_LEVEL=2` and `TF_ENABLE_ONEDNN_OPTS=0`.
-5. Deploy and open the generated `https://<service>.onrender.com` URL.
+### 🌐 Render Deployment Configuration (`render.yaml`)
+The production service is configured via [render.yaml](render.yaml), [.python-version](.python-version), and [requirements-render.txt](requirements-render.txt) and deployed on `master` at **[https://sdp-zqku.onrender.com](https://sdp-zqku.onrender.com)**:
+- **Runtime:** Python `3.11.11` (`.python-version` & `PYTHON_VERSION=3.11.11`)
+- **Build Command:** `pip install -r requirements-render.txt`
+- **Start Command:** `streamlit run app/app.py --server.address 0.0.0.0 --server.port $PORT`
+- **Model Artifact:** `models/checkpoints/cnn_optimized_best.keras` (`4.89 MB`, tracked for production serving)
+- **Environment Variables:** `TF_CPP_MIN_LOG_LEVEL=2`, `TF_ENABLE_ONEDNN_OPTS=0`, `STREAMLIT_SERVER_HEADLESS=true`, `STREAMLIT_BROWSER_GATHER_USAGE_STATS=false`
+- **Free-Tier Note:** Render free-tier instances sleep after inactivity, causing a ~30–50s cold-start delay on the first request.
 
 ---
 
@@ -220,9 +260,9 @@ streamlit run app/app.py
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c) |
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
 | Phase 9 | Model Optimization | ✅ Completed | [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a) |
-| Phase 10 | Frontend & Backend Development | ✅ Completed | — |
+| Phase 10 | Frontend & Backend Development, Streamlit Integration and Render Deployment | ✅ Completed | [`aa88dea`](https://github.com/silentHarsh/SDP/commit/aa88dea9e580cce03f0471de05ac84e9070e735c) |
 | Phase 11 | Integration & Testing | 🔲 Pending | — |
-| Phase 12 | Deployment & Documentation | 🔲 Pending | — |
+| Phase 12 | Final Deployment and Documentation | 🔲 Pending | — |
 
 ---
 
