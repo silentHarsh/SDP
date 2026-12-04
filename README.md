@@ -194,20 +194,22 @@ python scripts/evaluate_models.py
 
 ## 📅 Project Roadmap
 
-| Phase | Title | Status |
-|-------|-------|--------|
-| Phase 1 | Project Understanding & Planning | ✅ Completed |
-| Phase 2 | Environment & Technology Setup | ✅ Completed |
-| Phase 3 | Dataset Collection | ✅ Completed |
-| Phase 4 | Exploratory Data Analysis | ✅ Completed |
-| Phase 5 | Data Preprocessing | ✅ Completed |
-| Phase 6 | Model Development | ✅ Completed |
-| Phase 7 | Model Training | ✅ Completed |
-| Phase 8 | Model Evaluation | ✅ Completed |
-| Phase 9 | Model Optimization | 🔲 Pending |
-| Phase 10 | Frontend & Backend Development | 🔲 Pending |
-| Phase 11 | Integration & Testing | 🔲 Pending |
-| Phase 12 | Deployment & Documentation | 🔲 Pending |
+**8 out of 12 phases completed — 66.7% overall progress.**
+
+| Phase | Title | Status | Commit |
+|-------|-------|--------|--------|
+| Phase 1 | Project Understanding & Planning | ✅ Completed | [`b2db9f9`](https://github.com/silentHarsh/SDP/commit/b2db9f9) |
+| Phase 2 | Environment & Technology Setup | ✅ Completed | [`3f73e10`](https://github.com/silentHarsh/SDP/commit/3f73e10) |
+| Phase 3 | Dataset Collection | ✅ Completed | [`99ebaec`](https://github.com/silentHarsh/SDP/commit/99ebaec) |
+| Phase 4 | Exploratory Data Analysis | ✅ Completed | [`5ffaa60`](https://github.com/silentHarsh/SDP/commit/5ffaa60) |
+| Phase 5 | Data Preprocessing | ✅ Completed | [`0ac36d7`](https://github.com/silentHarsh/SDP/commit/0ac36d7) |
+| Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09e) |
+| Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c) |
+| Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
+| Phase 9 | Model Optimization | 🔲 Pending | — |
+| Phase 10 | Frontend & Backend Development | 🔲 Pending | — |
+| Phase 11 | Integration & Testing | 🔲 Pending | — |
+| Phase 12 | Deployment & Documentation | 🔲 Pending | — |
 
 ---
 
