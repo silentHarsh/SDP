@@ -64,9 +64,10 @@ models/checkpoints/*.h5
 models/checkpoints/*.keras
 models/checkpoints/*.weights.h5
 
-# Allow placeholder files to be committed
+# Allow placeholder files and production-deployed optimized model to be committed
 !models/.gitkeep
 !models/checkpoints/.gitkeep
+!models/checkpoints/cnn_optimized_best.keras
 
 # =============================================================================
 # Credentials and Secrets (NEVER commit these)

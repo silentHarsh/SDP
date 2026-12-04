@@ -1,0 +1,18 @@
+# ==============================================================================
+# requirements-render.txt — Production Runtime Dependencies for Render
+# ==============================================================================
+# Python Version: 3.10.11 (pinned via .python-version)
+# Build Command:  pip install -r requirements-render.txt
+# Start Command:  streamlit run app/app.py --server.address 0.0.0.0 --server.port $PORT
+#
+# Contains ONLY runtime dependencies needed by app/app.py and app/utils.py.
+# Development tools (jupyterlab, ipykernel, seaborn, scikit-learn) are excluded.
+# ==============================================================================
+
+tensorflow==2.21.0
+keras==3.12.2
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+streamlit==1.65.0
+pillow==12.2.0
