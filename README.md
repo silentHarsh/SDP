@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-10%20Completed%20(83.3%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-11%20Completed%20(91.7%25)-brightgreen?style=for-the-badge)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://sdp-zqku.onrender.com)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
@@ -217,6 +217,9 @@ python scripts/evaluate_models.py
 
 # 12. Launch the Streamlit web application locally (Phase 10)
 streamlit run app/app.py
+
+# 13. Run Phase 11 integration tests & latency benchmark
+python scripts/run_phase11_tests.py
 ```
 
 ### 🌐 Render Deployment Configuration (`render.yaml`)
@@ -247,7 +250,7 @@ The production service is configured via [render.yaml](render.yaml), [.python-ve
 
 ## 📅 Project Roadmap
 
-**10 out of 12 phases completed — 83.3% overall progress.**
+**11 out of 12 phases completed — 91.7% overall progress.**
 
 | Phase | Title | Status | Commit |
 |-------|-------|--------|--------|
@@ -261,7 +264,7 @@ The production service is configured via [render.yaml](render.yaml), [.python-ve
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
 | Phase 9 | Model Optimization | ✅ Completed | [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a) |
 | Phase 10 | Frontend & Backend Development, Streamlit Integration and Render Deployment | ✅ Completed | [`aa88dea`](https://github.com/silentHarsh/SDP/commit/aa88dea9e580cce03f0471de05ac84e9070e735c) |
-| Phase 11 | Integration & Testing | 🔲 Pending | — |
+| Phase 11 | Integration & Testing | ✅ Completed | — |
 | Phase 12 | Final Deployment and Documentation | 🔲 Pending | — |
 
 ---
@@ -280,6 +283,8 @@ The production service is configured via [render.yaml](render.yaml), [.python-ve
 - [Model Training Guide](docs/MODEL_TRAINING_GUIDE.md)
 - [Model Optimization Guide](docs/MODEL_OPTIMIZATION_GUIDE.md)
 - [Deployment Plan](docs/DEPLOYMENT_PLAN.md)
+- [Phase 11 Integration Audit](docs/PHASE11_INTEGRATION_AUDIT.md)
+- [Phase 11 Testing Report](docs/PHASE11_TESTING_REPORT.md)
 - [Agent Instructions](AGENTS.md)
 
 ---

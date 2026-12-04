@@ -183,8 +183,11 @@ def _render_classifier_tab(
 
     try:
         model = load_cached_model(selected_info["path"])
-    except Exception as exc:
-        st.error(f"Could not load model `{selected_info['filename']}`: {exc}")
+    except Exception:
+        st.error(
+            f"Could not load model `{selected_info['filename']}`. "
+            "Please verify the checkpoint file and try again."
+        )
         return
 
     with st.sidebar:
@@ -194,6 +197,11 @@ def _render_classifier_tab(
         st.write(f"**Type:** `{selected_info['model_type'].upper()}`")
         st.write(f"**Input Shape:** `{tuple(model.input_shape[1:])}`")
         st.write(f"**Parameters:** `{model.count_params():,}`")
+
+    if "uploader_nonce" not in st.session_state:
+        st.session_state["uploader_nonce"] = 0
+    if "sample_choice" not in st.session_state:
+        st.session_state["sample_choice"] = "None (use uploaded image)"
 
     col_upload, col_gallery = st.columns([1.2, 1.0], gap="large")
 
@@ -205,6 +213,7 @@ def _render_classifier_tab(
         uploaded_file = st.file_uploader(
             "Choose a garment image (PNG, JPG, JPEG, WebP)",
             type=["png", "jpg", "jpeg", "webp"],
+            key=f"fashion_uploader_{st.session_state['uploader_nonce']}",
             help="RGB, RGBA, and grayscale images are automatically converted to 28x28 grayscale.",
         )
         if uploaded_file is not None:
@@ -221,7 +230,7 @@ def _render_classifier_tab(
             chosen_sample = st.selectbox(
                 "Fashion-MNIST Test Samples (10 Categories)",
                 options=sample_options,
-                index=0,
+                key="sample_choice",
             )
             if uploaded_file is None and chosen_sample != "None (use uploaded image)":
                 sample_idx = sample_options.index(chosen_sample) - 1
@@ -229,6 +238,12 @@ def _render_classifier_tab(
                 image_source_label = f"Sample Test Image (True label: {samples[sample_idx]['class_name']})"
         else:
             st.info("Sample gallery unavailable offline until Fashion-MNIST is cached.")
+
+    if image_bytes is not None:
+        if st.button("🔄 Clear / Reset Selection", use_container_width=False):
+            st.session_state["uploader_nonce"] += 1
+            st.session_state["sample_choice"] = "None (use uploaded image)"
+            st.rerun()
 
     if image_bytes is None:
         st.info(
@@ -247,8 +262,8 @@ def _render_classifier_tab(
     except ValueError as exc:
         st.error(f"Invalid image input: {exc}")
         return
-    except Exception as exc:
-        st.error(f"Prediction failed: {exc}")
+    except Exception:
+        st.error("Prediction failed due to an unexpected processing error. Please try another image.")
         return
 
     st.caption(f"Source: **{image_source_label}** | Model: **{selected_info['label']}**")

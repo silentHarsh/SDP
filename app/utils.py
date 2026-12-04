@@ -148,25 +148,25 @@ def load_keras_model(model_path: Union[str, Path]) -> tf.keras.Model:
     resolved = Path(model_path)
     if not resolved.is_file():
         raise FileNotFoundError(
-            f"Model file not found at '{resolved}'. "
-            "Run `python scripts/train_models.py` to generate baseline models."
+            f"Model file '{resolved.name}' was not found. "
+            "Run `python scripts/train_models.py` or `scripts/optimize_models.py` to generate it."
         )
 
     try:
         model = tf.keras.models.load_model(str(resolved))
     except Exception as exc:
-        raise ValueError(f"Failed to load Keras model from '{resolved}': {exc}") from exc
+        raise ValueError(f"Failed to load Keras model '{resolved.name}'.") from exc
 
     input_shape = tuple(model.input_shape[1:])
     output_shape = tuple(model.output_shape[1:])
     if input_shape not in ((28, 28, 1), (784,)):
         raise ValueError(
-            f"Unsupported model input shape {input_shape} in '{resolved}'. "
+            f"Unsupported model input shape {input_shape} in '{resolved.name}'. "
             "Expected (28, 28, 1) for CNN or (784,) for DNN."
         )
     if output_shape != (10,):
         raise ValueError(
-            f"Unsupported model output shape {output_shape} in '{resolved}'. Expected (10,)."
+            f"Unsupported model output shape {output_shape} in '{resolved.name}'. Expected (10,)."
         )
 
     return model
@@ -205,7 +205,7 @@ def decode_image(
         if isinstance(image_source, (str, Path)):
             path = Path(image_source)
             if not path.is_file():
-                raise ValueError(f"Image file does not exist: '{path}'.")
+                raise ValueError(f"Image file '{path.name}' does not exist.")
             if path.stat().st_size == 0:
                 raise ValueError("Uploaded image file is empty (0 bytes).")
             if path.stat().st_size > MAX_IMAGE_BYTES:
@@ -236,6 +236,10 @@ def decode_image(
 
     except ValueError:
         raise
+    except Image.DecompressionBombError as exc:
+        raise ValueError(
+            "Uploaded image dimensions are too large to process safely."
+        ) from exc
     except (UnidentifiedImageError, OSError) as exc:
         raise ValueError(
             "Unable to decode the uploaded file as an image. "
