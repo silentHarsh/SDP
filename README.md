@@ -264,7 +264,7 @@ The production service is configured via [render.yaml](render.yaml), [.python-ve
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
 | Phase 9 | Model Optimization | ✅ Completed | [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a) |
 | Phase 10 | Frontend & Backend Development, Streamlit Integration and Render Deployment | ✅ Completed | [`aa88dea`](https://github.com/silentHarsh/SDP/commit/aa88dea9e580cce03f0471de05ac84e9070e735c) |
-| Phase 11 | Integration & Testing | ✅ Completed | — |
+| Phase 11 | Integration & Testing | ✅ Completed | [`4b26dac`](https://github.com/silentHarsh/SDP/commit/4b26dacb5dc09308c23e80ea770539ffc79e0ebd) |
 | Phase 12 | Final Deployment and Documentation | 🔲 Pending | — |
 
 ---
