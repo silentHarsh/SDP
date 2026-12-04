@@ -203,6 +203,11 @@ def _render_classifier_tab(
     if "sample_choice" not in st.session_state:
         st.session_state["sample_choice"] = "None (use uploaded image)"
 
+    def _reset_selection() -> None:
+        """Resets uploaded image and sample dropdown before widgets re-instantiate."""
+        st.session_state["uploader_nonce"] += 1
+        st.session_state["sample_choice"] = "None (use uploaded image)"
+
     col_upload, col_gallery = st.columns([1.2, 1.0], gap="large")
 
     image_bytes: Optional[bytes] = None
@@ -240,10 +245,11 @@ def _render_classifier_tab(
             st.info("Sample gallery unavailable offline until Fashion-MNIST is cached.")
 
     if image_bytes is not None:
-        if st.button("🔄 Clear / Reset Selection", use_container_width=False):
-            st.session_state["uploader_nonce"] += 1
-            st.session_state["sample_choice"] = "None (use uploaded image)"
-            st.rerun()
+        st.button(
+            "🔄 Clear / Reset Selection",
+            use_container_width=False,
+            on_click=_reset_selection,
+        )
 
     if image_bytes is None:
         st.info(
