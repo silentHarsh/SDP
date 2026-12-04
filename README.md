@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green?style=for-the-badge&logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?style=for-the-badge&logo=tensorflow)
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red?style=for-the-badge&logo=streamlit)
-![Phase](https://img.shields.io/badge/Phase-8%20Completed%20(66.7%25)-brightgreen?style=for-the-badge)
+![Phase](https://img.shields.io/badge/Phase-9%20Completed%20(75.0%25)-brightgreen?style=for-the-badge)
 
 **An academic AI/ML project classifying fashion items into 10 categories using Deep Neural Networks and CNNs.**
 
@@ -194,7 +194,7 @@ python scripts/evaluate_models.py
 
 ## 📅 Project Roadmap
 
-**8 out of 12 phases completed — 66.7% overall progress.**
+**9 out of 12 phases completed — 75.0% overall progress.**
 
 | Phase | Title | Status | Commit |
 |-------|-------|--------|--------|
@@ -206,7 +206,7 @@ python scripts/evaluate_models.py
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09e) |
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c) |
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
-| Phase 9 | Model Optimization | 🔲 Pending | — |
+| Phase 9 | Model Optimization | ✅ Completed | — |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending | — |
 | Phase 11 | Integration & Testing | 🔲 Pending | — |
 | Phase 12 | Deployment & Documentation | 🔲 Pending | — |
@@ -225,6 +225,7 @@ python scripts/evaluate_models.py
 - [Preprocessing Guide](docs/PREPROCESSING_GUIDE.md)
 - [Model Architectures Guide](docs/MODEL_ARCHITECTURES.md)
 - [Model Training Guide](docs/MODEL_TRAINING_GUIDE.md)
+- [Model Optimization Guide](docs/MODEL_OPTIMIZATION_GUIDE.md)
 - [Deployment Plan](docs/DEPLOYMENT_PLAN.md)
 - [Agent Instructions](AGENTS.md)
 
