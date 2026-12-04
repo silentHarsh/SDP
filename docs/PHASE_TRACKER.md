@@ -2,7 +2,11 @@
 
 > **This document tracks the completion status of every phase.**  
 > **Last Updated:** December 2026
+<<<<<<< HEAD
 > **Updated by:** AI Agent after Phase 10 completion on `feature/phase-10-streamlit-app`.
+=======
+> **Updated by:** AI Agent after Phase 9 completion.
+>>>>>>> origin/master
 
 ---
 
@@ -30,8 +34,13 @@
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829) `feat: implement DNN and CNN model architectures` | December 1, 2026 |
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c529fcc39eb0060d92280511219038a8e9) `feat: implement DNN and CNN model training` | December 1, 2026 |
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae96323393b219b1548ecb0503720f1e065c) `feat: add model evaluation and performance metrics` | December 1, 2026 |
+<<<<<<< HEAD
 | Phase 9 | Model Optimisation | 🔲 Pending | — | — |
 | Phase 10 | Frontend & Backend Development | ✅ Completed | `feature/phase-10-streamlit-app` (awaiting commit/push approval) | Dec 04, 2026 |
+=======
+| Phase 9 | Model Optimisation | ✅ Completed | [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a7cbc38c5973eeb4c306a6543c7444cc5b) `feat: add model optimization and hyperparameter tuning` | December 4, 2026 |
+| Phase 10 | Frontend & Backend Development | 🔲 Pending | — | — |
+>>>>>>> origin/master
 | Phase 11 | Integration & Testing | 🔲 Pending | — | — |
 | Phase 12 | Deployment & Documentation | 🔲 Pending | — | — |
 
@@ -327,20 +336,22 @@ SDP/
 
 ---
 
-## Phase 9 — Planned Tasks (Not Yet Started)
+## Phase 9 — Detailed Completion Log
 
-- **Status:** 🔲 Pending — Awaiting user approval to begin.
+**Status:** ✅ Completed
+**Start Date:** December 4, 2026
+**Completion Date:** December 4, 2026
+**Commit Hash:** [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a7cbc38c5973eeb4c306a6543c7444cc5b)
+**Commit Message:** `feat: add model optimization and hyperparameter tuning`
 
-### Planned Tasks & Evaluation Protocol
-- [ ] Train optimized CNN candidates using only the **54,000 training images**.
-- [ ] Perform all hyperparameter tuning, architecture adjustments (Batch Normalization, Dropout tuning, Data Augmentation), and model selection strictly on the **6,000 validation images**.
-- [ ] Compare optimized CNN candidates against the baseline CNN using **validation metrics only** (`val_loss`, `val_accuracy`), treating the Phase 8 test results (`91.82%` CNN, `88.38%` DNN) as a **fixed historical baseline**.
-- [ ] Never use test-set results to tune hyperparameters, select between model versions, or repeatedly evaluate candidate models.
-- [ ] Only after the final optimized model is completely frozen, perform at most a single final check—explicitly documenting that the test set was previously evaluated in Phase 8 and did not influence optimization decisions—while keeping all original Phase 8 evaluation results unchanged.
-- [ ] Commit `feat: add model optimization and hyperparameter tuning`.
-
-> **Methodology Note (Why Validation-Only Selection Matters):**
-> Using test-set accuracy to choose hyperparameters or pick between candidate models causes **data leakage**—information from the final exam leaks into design decisions, making test accuracy overly optimistic and unreliable on unseen real-world images. Keeping selection strictly on the validation split preserves honest, reproducible evaluation.
+### Objectives Fulfilled
+- [x] Trained 6 controlled CNN optimization candidates using only the **54,000 training images** (`batch_size=128`, `max_epochs=15`, `seed=42`).
+- [x] Evaluated and ranked all candidates strictly on the **6,000 validation images** (BatchNorm, Dropout `0.2`/`0.3`/`0.4` + ConvDropout `0.2`, modest training-only Data Augmentation, Learning Rates `0.001`/`0.0005`/`0.0001`, Adam vs RMSprop).
+- [x] Selected `cand_3_bn_drop04_adam_lr0005` (`BatchNorm + ConvDrop(0.2) + Dropout(0.4) + Adam(lr=0.0005)`), improving validation accuracy from `92.10%` to **`92.47%`** (`+0.37%`) and validation loss from `0.2284` to **`0.2076`** (`-0.0208`), with train-val gap reduced to `+0.43%`.
+- [x] Saved verified optimized checkpoint `models/checkpoints/cnn_optimized_best.keras` without modifying Phase 6–8 checkpoints or Phase 8 evaluation results.
+- [x] Kept the **10,000 held-out test images** strictly excluded from Phase 9 optimization.
+- [x] Generated `notebooks/07_model_optimization.ipynb`, `docs/MODEL_OPTIMIZATION_GUIDE.md`, `reports/optimization/optimization_report.md`, `optimization_comparison.csv`, `best_hyperparameters.json`, and 5 comparison/learning curves.
+- [x] Passed all 43 unit tests (`python -m unittest discover tests -v`).
 
 ---
 
@@ -383,7 +394,7 @@ SDP/
 |-------|-------|---------------|--------------|---------------|-------|
 | Phase 7–8 | DNN | 92.38% | 89.65% | 88.38% | Test loss 0.3332, Macro F1 88.45% |
 | Phase 7–8 | CNN | 95.85% | 92.10% | 91.82% | Test loss 0.2589, Macro F1 91.83% |
-| Phase 9 | CNN Optimised | — | — | — | Not yet trained |
+| Phase 9 | CNN Optimised | 92.90% | 92.47% | — (excluded) | Val loss 0.2076; `cand_3_bn_drop04_adam_lr0005`; test set untouched |
 
 ---
 

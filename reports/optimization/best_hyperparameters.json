@@ -1,0 +1,33 @@
+{
+  "selected_candidate": "cand_3_bn_drop04_adam_lr0005",
+  "description": "BatchNorm + ConvDrop(0.2) + Dropout(0.4) + Adam(lr=0.0005)",
+  "selection_reason": "Selected 'cand_3_bn_drop04_adam_lr0005' because it achieved the highest validation accuracy (92.47%) with best validation loss 0.2076 at epoch 13 and a train-val accuracy gap of +0.43%.",
+  "hyperparameters": {
+    "use_batch_norm": true,
+    "dense_dropout_rate": 0.4,
+    "conv_dropout_rate": 0.2,
+    "use_augmentation": false,
+    "rotation_factor": 0.03,
+    "translation_factor": 0.05,
+    "optimizer_name": "adam",
+    "learning_rate": 0.0005
+  },
+  "validation_metrics": {
+    "best_val_accuracy": 0.9246666431427002,
+    "best_val_loss": 0.207610622048378,
+    "best_epoch": 13,
+    "epochs_completed": 15,
+    "final_train_accuracy": 0.9290000200271606,
+    "train_val_gap": 0.004333376884460449,
+    "duration_seconds": 587.41
+  },
+  "baseline_comparison": {
+    "baseline_val_accuracy": 0.921,
+    "baseline_val_loss": 0.2284,
+    "val_accuracy_delta": 0.003667,
+    "val_loss_delta": -0.020789,
+    "improved_val_accuracy": true,
+    "improved_val_loss": true
+  },
+  "test_set_accessed": false
+}
