@@ -30,7 +30,7 @@ PROJECT_ROOT = APP_DIR.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from app.utils import (
+from utils import (
     LABEL_NAMES,
     ORDERED_CLASS_NAMES,
     discover_available_models,
@@ -424,3 +424,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
