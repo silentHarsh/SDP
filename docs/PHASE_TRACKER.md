@@ -30,7 +30,7 @@
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09eeebd4a91ec009170d2a099d60b3e5e829) `feat: implement DNN and CNN model architectures` | December 1, 2026 |
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c529fcc39eb0060d92280511219038a8e9) `feat: implement DNN and CNN model training` | December 1, 2026 |
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae96323393b219b1548ecb0503720f1e065c) `feat: add model evaluation and performance metrics` | December 1, 2026 |
-| Phase 9 | Model Optimisation | ✅ Completed | `feat: add model optimization and hyperparameter tuning` | December 4, 2026 |
+| Phase 9 | Model Optimisation | ✅ Completed | [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a7cbc38c5973eeb4c306a6543c7444cc5b) `feat: add model optimization and hyperparameter tuning` | December 4, 2026 |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending | — | — |
 | Phase 11 | Integration & Testing | 🔲 Pending | — | — |
 | Phase 12 | Deployment & Documentation | 🔲 Pending | — | — |
@@ -332,6 +332,7 @@ SDP/
 **Status:** ✅ Completed
 **Start Date:** December 4, 2026
 **Completion Date:** December 4, 2026
+**Commit Hash:** [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a7cbc38c5973eeb4c306a6543c7444cc5b)
 **Commit Message:** `feat: add model optimization and hyperparameter tuning`
 
 ### Objectives Fulfilled

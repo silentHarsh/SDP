@@ -206,7 +206,7 @@ python scripts/evaluate_models.py
 | Phase 6 | Model Development | ✅ Completed | [`cc0e09e`](https://github.com/silentHarsh/SDP/commit/cc0e09e) |
 | Phase 7 | Model Training | ✅ Completed | [`c79fe4c`](https://github.com/silentHarsh/SDP/commit/c79fe4c) |
 | Phase 8 | Model Evaluation | ✅ Completed | [`1577ae9`](https://github.com/silentHarsh/SDP/commit/1577ae9) |
-| Phase 9 | Model Optimization | ✅ Completed | — |
+| Phase 9 | Model Optimization | ✅ Completed | [`0e8182a`](https://github.com/silentHarsh/SDP/commit/0e8182a) |
 | Phase 10 | Frontend & Backend Development | 🔲 Pending | — |
 | Phase 11 | Integration & Testing | 🔲 Pending | — |
 | Phase 12 | Deployment & Documentation | 🔲 Pending | — |
